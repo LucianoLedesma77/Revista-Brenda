@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Qué aprendimos este año? — Revista Editorial Anual 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F4EFE6',
+            paperAlt: '#EAE2D3',
+            paperLight: '#FAF7F0',
+            ink: '#1A1917',
+            inkMuted: '#4A4741',
+            rule: '#C8BFA8',
+            terracotta: '#A63A2B',
+            olive: '#3D523A',
+            slateBlue: '#2B455C',
+            ochre: '#9A6B26',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #F4EFE6;
+      --bg-paper-alt: #EAE2D3;
+      --ink-main: #1A1917;
+      --ink-muted: #4A4741;
+      --rule-line: #C8BFA8;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Source Serif 4', Georgia, serif;
+      background-image:
+        radial-gradient(rgba(26, 25, 23, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(166, 58, 43, 0.02) 1px, transparent 0);
+      background-size: 28px 28px, 42px 42px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 3.45rem;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-bottom: 2px;
+      font-weight: 700;
+      color: #A63A2B;
+    }
+
+    .double-rule {
+      border-top: 2px solid #1A1917;
+      border-bottom: 1px solid #1A1917;
+      height: 5px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-bottom: 1px dashed #9A6B26;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      background-color: #FAF7F0;
+      border-bottom: 1px solid #8B261D;
+    }
+
+    /* Carrusel editorial sobrio para las 5 materias seleccionadas */
+    .editorial-carousel {
+      background-color: #EFE8D8;
+      border: 1px solid #C8BFA8;
+    }
+
+    .carousel-viewport {
+      background-color: #FAF7F0;
+      border-bottom: 1px solid #C8BFA8;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+    }
+
+    .carousel-slide.is-active {
+      display: block;
+    }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      background-color: #FAF7F0;
+    }
+
+    .carousel-dot.is-active {
+      background-color: #8B261D;
+      border-color: #8B261D;
+    }
+
+    /* Contenedor de video de YouTube en la sección editorial */
+    .editorial-video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #1A1917;
+      border-bottom: 1px solid #C8BFA8;
+      overflow: hidden;
+    }
+
+    .editorial-video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    body:not(.is-editing-unlocked) .edit-only {
+      display: none !important;
+    }
+    body.is-editing-unlocked .read-only-badge {
+      display: none !important;
+    }
+
+    .editorial-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .editorial-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #readingRule {
+      transition: width 0.12s linear;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .single-section-mode .subject-chapter:not(.is-active-chapter) {
+      display: none;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .subject-chapter {
+        page-break-before: always;
+        break-before: page;
+        border: none !important;
+      }
+      .editorial-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-ink">
+
+  <!-- Barra superior de progreso -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-rule/50 z-50 no-print">
+    <div id="readingRule" class="h-full bg-terracotta w-0"></div>
+  </div>
+
+  <!-- Barra de navegación editorial -->
+  <nav id="portada" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#integrantes" onclick="exitFocusModeIfActive()" class="flex items-baseline gap-2.5">
+        <span class="font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-terracotta">Edición 2026</span>
+        <span class="font-display font-bold text-base sm:text-lg text-ink tracking-tight">¿Qué aprendimos este año?</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="relative">
+          <input
+            id="editorialSearch"
+            type="search"
+            oninput="filterEditorialContent()"
+            placeholder="Buscar tema o autor..."
+            aria-label="Buscar en la revista"
+            class="font-sans text-xs px-3 py-1.5 bg-paperLight border border-rule text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-ink w-40 sm:w-52"
+          />
+          <button
+            id="clearSearch"
+            type="button"
+            onclick="resetEditorialSearch()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-sans text-[10px] uppercase tracking-wider text-terracotta font-semibold"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <button
+          id="editAuthBtn"
+          type="button"
+          onclick="handleEditAuthClick()"
+          class="font-sans text-[11px] uppercase tracking-[0.12em] font-semibold px-3 py-1.5 border border-terracotta text-terracotta hover:bg-terracotta hover:text-paper transition-colors"
+        >
+          Modo Edición
+        </button>
+
+        <button
+          id="focusModeBtn"
+          type="button"
+          onclick="toggleFocusMode()"
+          class="font-sans text-[11px] uppercase tracking-[0.12em] font-semibold px-3 py-1.5 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors"
+        >
+          Lectura por materia
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="font-sans text-[11px] uppercase tracking-[0.12em] font-semibold px-3 py-1.5 bg-ink text-paper hover:bg-terracotta transition-colors"
+        >
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Sumario rápido horizontal -->
+    <div class="border-t border-rule/80 bg-paperAlt/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar font-sans text-[11px] tracking-wide text-inkMuted">
+        <a href="#integrantes" onclick="exitFocusModeIfActive()" class="uppercase font-semibold text-ink hover:text-terracotta whitespace-nowrap">Integrantes</a>
+        <span class="text-rule">|</span>
+        <a href="#editorial" onclick="exitFocusModeIfActive()" class="uppercase font-semibold text-ink hover:text-terracotta whitespace-nowrap">Editorial</a>
+        <span class="text-rule">|</span>
+        <a href="#mat-01" onclick="jumpToChapter(0)" class="hover:text-terracotta whitespace-nowrap">I. Comunicación</a>
+        <a href="#mat-02" onclick="jumpToChapter(1)" class="hover:text-terracotta whitespace-nowrap">II. Geografía</a>
+        <a href="#mat-03" onclick="jumpToChapter(2)" class="hover:text-terracotta whitespace-nowrap">III. Inglés</a>
+        <a href="#mat-04" onclick="jumpToChapter(3)" class="hover:text-terracotta whitespace-nowrap">IV. Química</a>
+        <a href="#mat-05" onclick="jumpToChapter(4)" class="hover:text-terracotta whitespace-nowrap">V. Literatura</a>
+        <a href="#mat-06" onclick="jumpToChapter(5)" class="hover:text-terracotta whitespace-nowrap">VI. Sociología</a>
+        <a href="#mat-07" onclick="jumpToChapter(6)" class="hover:text-terracotta whitespace-nowrap">VII. Economía</a>
+        <a href="#mat-08" onclick="jumpToChapter(7)" class="hover:text-terracotta whitespace-nowrap">VIII. Política</a>
+        <a href="#mat-09" onclick="jumpToChapter(8)" class="hover:text-terracotta whitespace-nowrap">IX. Historia</a>
+     <a href="#mat-10" onclick="jumpToChapter(9)" class="hover:text-terracotta whitespace-nowrap">X. Matemática</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Controles inferiores para modo lectura por materia -->
+  <div id="focusControls" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-paper px-5 py-2.5 shadow-lg border border-rule flex items-center gap-4 font-sans text-xs no-print">
+    <button type="button" onclick="navigateChapter(-1)" class="uppercase tracking-wider hover:text-paperAlt">Anterior</button>
+    <span id="chapterIndicator" class="text-paperAlt font-medium">Materia I de X</span>
+    <button type="button" onclick="navigateChapter(1)" class="uppercase tracking-wider hover:text-paperAlt">Siguiente</button>
+    <span class="text-rule/40">|</span>
+    <button type="button" onclick="toggleFocusMode()" class="uppercase tracking-wider text-amber-200 hover:underline">Ver revista completa</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 1: INTEGRANTES DEL EQUIPO (PROTEGIDO POR PIN DE EDICIÓN)      -->
+  <!-- ===================================================================== -->
+  <section id="integrantes" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 editorial-reveal">
+    <div class="bg-paperAlt border border-ink p-6 sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink pb-3 mb-5">
+        <div>
+          <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Redacción y Edición</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Integrantes del equipo</h2>
+        </div>
+        <div class="flex items-center gap-3 font-sans text-xs no-print">
+          <span class="read-only-badge text-inkMuted italic">Edición cerrada al público · Solo lectura</span>
+          <span id="saveStatus" class="edit-only text-olive italic">Modo edición activo · Hacé clic para editar</span>
+          <button type="button" onclick="saveTeamData()" class="edit-only px-3 py-1 bg-ink text-paper uppercase tracking-wider text-[11px] font-semibold hover:bg-olive transition-colors">
+            Guardar datos
+          </button>
+          <button type="button" onclick="resetTeamData()" class="edit-only px-2.5 py-1 border border-rule text-inkMuted uppercase tracking-wider text-[11px] hover:border-ink hover:text-ink transition-colors">
+            Restablecer
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 pb-5 border-b border-rule text-sm">
+        <div>
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">Institución Educativa</span>
+          <p id="team-school" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Escuela Secundaria / Politécnico</p>
+        </div>
+        <div>
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">Curso y División</span>
+          <p id="team-course" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Curso y División · Ciclo Lectivo 2026</p>
+        </div>
+        <div>
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">País Asignado al Curso</span>
+          <p id="team-country" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Reino de Dinamarca (comparado con Argentina)</p>
+        </div>
+      </div>
+
+      <!-- 5 integrantes en la misma fila en escritorio -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="bg-paperLight border border-rule p-3.5">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Integrante 01</span>
+          <h3 id="member-1-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
+          <p id="member-1-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Coordinación editorial y redacción</p>
+        </div>
+
+        <div class="bg-paperLight border border-rule p-3.5">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-slateBlue font-semibold">Integrante 02</span>
+          <h3 id="member-2-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
+          <p id="member-2-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Investigación comparada Dinamarca y Argentina</p>
+        </div>
+
+        <div class="bg-paperLight border border-rule p-3.5">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-olive font-semibold">Integrante 03</span>
+          <h3 id="member-3-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
+          <p id="member-3-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Sistematización de ciencias sociales</p>
+        </div>
+
+        <div class="bg-paperLight border border-rule p-3.5">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-ochre font-semibold">Integrante 04</span>
+          <h3 id="member-4-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
+          <p id="member-4-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Archivo documental e imágenes</p>
+        </div>
+
+        <div class="bg-paperLight border border-rule p-3.5">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Integrante 05</span>
+          <h3 id="member-5-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
+          <p id="member-5-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Revisión de textos y cierre de edición</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 2: QUÉ NOS LLEVÓ A HACER ESTA REVISTA Y POR QUÉ               -->
+  <!-- ===================================================================== -->
+  <section id="editorial" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 editorial-reveal">
+    <div class="bg-paperLight border border-rule p-6 sm:p-10">
+      <div class="border-b border-ink pb-4 mb-6 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Carta Editorial del Grupo</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-1">Qué nos llevó a hacer esta revista y por qué</h2>
+        </div>
+        <span class="font-sans text-xs italic text-inkMuted">Por el equipo de redacción</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start text-[15.5px] sm:text-base leading-[1.78] text-ink">
+        <!-- Columna izquierda: texto editorial -->
+        <div class="lg:col-span-7 space-y-4">
+          <p class="drop-cap">
+            Esta revista nació en el aula como trabajo integrador de cierre de ciclo anual, con una pregunta concreta que guió todo nuestro recorrido: ¿qué aprendimos realmente este año a lo largo de nuestras materias? A medida que avanzaron los meses, fuimos acumulando carpetas, lecturas, debates, cuadros comparativos y preguntas que merecían reunirse en un soporte común, ordenado y legible, capaz de reflejar el trabajo colectivo de nuestro grupo.
+          </p>
+          <p>
+            Como a nuestro curso le fue asignado el Reino de Dinamarca para ponerlo en diálogo con la Argentina, decidimos que ese cruce fuese uno de los hilos conductores de la publicación allí donde los programas lo proponían. Así, comparamos cómo ambos países producen y consumen cultura, cómo se conectan en la sociedad de la información, cómo organizan sus ciudades y territorios, qué idiomas y costumbres cotidianas los identifican, de qué modo aprovechan sus recursos energéticos y qué lazos históricos unieron a los inmigrantes daneses con nuestra provincia desde el siglo XIX.
+          </p>
+          <p>
+            Al mismo tiempo, entendimos que no todas las asignaturas respondían exclusivamente a esa comparación bilateral. Por eso, organizamos esta revista separando claramente cada materia y sus contenidos fundamentales —incluyendo nuestros recorridos por Literatura, Sociología, Economía Política e Historia, incluyendo ahora también Matemática según la pauta del proyecto— para mostrar con rigor y claridad todo lo que construimos durante el año.
+          </p>
+        </div>
+
+        <!-- Columna derecha: video de YouTube con epígrafe para ocupar el espacio -->
+        <div class="lg:col-span-5">
+          <figure
+            id="editorialYoutubeBox"
+            data-default-youtube=""
+            class="bg-[#EFE8D8] border border-rule"
+          >
+            <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+              <span class="font-bold text-terracotta">Video de YouTube · Editorial</span>
+              <button
+                type="button"
+                onclick="clearEditorialYoutube()"
+                class="edit-only px-2 py-0.5 border border-rule text-inkMuted hover:text-ink"
+              >
+                Quitar video
+              </button>
+            </div>
+
+            <div id="editorialYoutubeViewport" class="editorial-video-frame">
+              <div id="editorialYoutubePlaceholder" class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-paper border-b border-rule">
+                <span class="font-sans text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Espacio reservado para video de YouTube</span>
+                <p class="font-display text-base text-ink mt-1.5">Ingresá aquí el enlace o ID de tu video de YouTube</p>
+                <p class="font-sans text-xs text-inkMuted mt-1 max-w-xs">
+                  Activá <strong>Modo Edición</strong> arriba para pegar la URL o el ID del video de YouTube y su epígrafe.
+                </p>
+              </div>
+              <iframe
+                id="editorialYoutubeIframe"
+                class="hidden"
+                title="Video de YouTube de la sección editorial"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="edit-only p-3.5 bg-paper border-b border-rule space-y-2">
+              <label for="youtubeUrlInput" class="font-sans text-[10px] uppercase tracking-wider font-semibold text-ink block">
+                Enlace o ID de YouTube
+              </label>
+              <div class="flex gap-2">
+                <input
+                  id="youtubeUrlInput"
+                  type="text"
+                  placeholder="Ej: https://youtu.be/dQw4w9WgXcQ o ID del video"
+                  class="flex-1 font-sans text-xs px-2.5 py-1.5 bg-paperLight border border-rule text-ink focus:outline-none focus:border-terracotta"
+                />
+                <button
+                  type="button"
+                  onclick="applyEditorialYoutubeFromInput()"
+                  class="font-sans text-[11px] uppercase tracking-wider font-semibold px-3 py-1.5 bg-ink text-paper hover:bg-terracotta transition-colors shrink-0"
+                >
+                  Cargar video
+                </button>
+              </div>
+              <p id="youtubeStatusMsg" class="hidden font-sans text-[11px] text-terracotta"></p>
+            </div>
+
+            <figcaption class="p-4 text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span id="editorialYoutubeCaption" contenteditable="false" class="team-editable">Registro audiovisual del recorrido anual y presentación de nuestra revista de curso.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <blockquote class="mt-7 pt-5 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="font-display italic text-lg sm:text-xl text-ink max-w-3xl">
+          “Reunir nuestras materias en una misma publicación nos permitió descubrir que los conceptos del aula dialogan entre sí cuando los miramos con criterio propio.”
+        </p>
+        <span class="font-sans text-[11px] uppercase tracking-[0.16em] text-inkMuted shrink-0">Nota de Apertura · 2026</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CUERPO PRINCIPAL: LAS 9 MATERIAS (SIN MATEMÁTICA)                     -->
+  <!-- ===================================================================== -->
+  <main id="materiasContainer" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 space-y-14">
+
+    <!-- MATERIA I: COMUNICACIÓN, CULTURA Y SOCIEDAD -->
+    <article id="mat-01" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-terracotta">Sección I · Comunicación, Cultura y Sociedad</span>
+        <span class="text-inkMuted">Eje Comparado: Dinamarca y Argentina</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Producción y consumo cultural, sociedad de la información y medios
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">1. Producción y consumo cultural</h3>
+            <p>
+              En este tramo estudiamos cómo en <strong>Dinamarca</strong> la cultura se vincula con el diseño sencillo y funcional, la arquitectura, la literatura de Hans Christian Andersen, la producción audiovisual y el consumo en plataformas digitales. En <strong>Argentina</strong> observamos una producción cultural amplia y diversa —música, cine, teatro, literatura, artes visuales, televisión, radio y festivales— con fuerte presencia de la cultura digital y las plataformas.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">2. Sociedad de la información y medios</h3>
+            <p>
+              Analizamos cómo las tecnologías digitales organizan la vida cotidiana. Según el <strong>Reuters Institute (2026)</strong>, Dinamarca registra un <strong>100%</strong> de penetración de Internet frente al <strong>90%</strong> en Argentina. Comparamos los medios públicos daneses (<strong>DR</strong> y <strong>TV 2</strong>) y los apoyos del Ministerio de Cultura con el sistema amplio y diverso de medios públicos, privados, regionales y digitales en Argentina, donde las redes y videos online ganan protagonismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-rule bg-paper">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                <th class="p-3">Dimensión analizada</th>
+                <th class="p-3">Dinamarca</th>
+                <th class="p-3">Argentina</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rule">
+              <tr>
+                <td class="p-3 font-semibold">Rasgos culturales destacados</td>
+                <td class="p-3">Diseño funcional, arquitectura, literatura y producción audiovisual.</td>
+                <td class="p-3">Amplia diversidad: música, cine, teatro, literatura, televisión y festivales.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Acceso a Internet (Reuters 2026)</td>
+                <td class="p-3">100% de penetración; más del 80% consulta fuentes online.</td>
+                <td class="p-3">90% de penetración; creciente consumo digital y de videos en línea.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Sistema de medios</td>
+                <td class="p-3">Medios públicos fuertes (DR y TV 2), medios comerciales y contenidos en danés.</td>
+                <td class="p-3">Sistema amplio: medios públicos, grandes privados, regionales y plataformas digitales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- MATERIA II: GEOGRAFÍA -->
+    <article id="mat-02" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-slateBlue">Sección II · Geografía</span>
+        <span class="text-inkMuted">Ciudades, Urbanización, Población y Territorio</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Dos territorios, dos formas de organizar el espacio: urbanización y población
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Ciudades, urbanización y movilidad</h3>
+            <p>
+              Estudiamos la <strong>urbanización</strong> como el crecimiento de la población que vive en ciudades junto con la expansión de actividades económicas, servicios, viviendas e infraestructura. Comparamos ciudades como <strong>Buenos Aires, Córdoba, Rosario y Mendoza</strong> en Argentina con <strong>Copenhague, Aarhus y Odense</strong> en Dinamarca.
+            </p>
+            <p>
+              Analizamos problemas urbanos (acceso a la vivienda, sobrecarga de servicios, tránsito, expansión hacia la periferia, contaminación y pérdida de espacios verdes) y vimos que su resolución depende de la planificación: en las ciudades danesas sobresale la <strong>movilidad sostenible</strong> mediante bicicletas, transporte público y espacios peatonales.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Población y organización territorial</h3>
+            <p>
+              <strong>Argentina</strong> (América del Sur, capital Buenos Aires, costa atlántica) se organiza en <strong>23 provincias y CABA</strong>, con gran variedad de relieves y climas y concentración poblacional en el AMBA y la región pampeana. <strong>Dinamarca</strong> (Europa, capital Copenhague, rodeada por el <strong>mar del Norte</strong> y el <strong>mar Báltico</strong>) comprende la <strong>península de Jutlandia</strong> e islas de relieve llano, además de integrar el Reino de Dinamarca junto a <strong>Groenlandia</strong> y las <strong>Islas Feroe</strong> (con autonomía y gobierno propio).
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-rule bg-paper">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                <th class="p-3">Indicador</th>
+                <th class="p-3">Argentina</th>
+                <th class="p-3">Dinamarca</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rule">
+              <tr>
+                <td class="p-3 font-semibold">Población</td>
+                <td class="p-3">45,9 millones</td>
+                <td class="p-3">6 millones</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Superficie</td>
+                <td class="p-3">2,8 millones de km²</td>
+                <td class="p-3">43.000 km²</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Densidad de población</td>
+                <td class="p-3">16 hab./km²</td>
+                <td class="p-3">142 hab./km²</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CARRUSEL DE GEOGRAFÍA -->
+        <figure class="editorial-carousel" data-carousel-id="geografia">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-slateBlue">Carrusel · Geografía</span>
+            <div class="flex items-center gap-2">
+              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
+                Subir foto diapositiva
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'geografia')" />
+              </label>
+              <button type="button" onclick="clearCarouselSlideImage('geografia')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
+                Limpiar foto
+              </button>
+              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Red de ciclovías y estaciones de movilidad urbana en el mapa analizado en clase.">
+              <img src="CICLO.jpg" alt="Mapa de red de ciclovías y estaciones de bicicletas" />
+            </div>
+            <div class="carousel-slide" data-caption="Contraste entre ciudades, costas, relieves y distribución de la población en Dinamarca y Argentina.">
+              <img src="relieve.jpg" alt="Ciudades, relieves y territorios de Dinamarca y Argentina" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span class="carousel-caption" contenteditable="false">Red de ciclovías y estaciones de movilidad urbana en el mapa analizado en clase.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('geografia', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Anterior
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('geografia', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('geografia', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('geografia', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <!-- MATERIA III: INGLÉS -->
+    <article id="mat-03" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-slateBlue">Sección III · Inglés</span>
+        <span class="text-inkMuted">Two Cultures, Two Ways of Living: Denmark and Argentina</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Language, Music and Free Time in Denmark and Argentina
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">1. Idioma</h3>
+            <p>
+              Comparamos el <strong>español</strong> de Argentina (lengua romance, con voseo y lunfardo) con el <strong>danés</strong> (lengua germánica nórdica con tres letras especiales: <strong>Æ, Ø y Å</strong>), además del alto dominio del <strong>inglés</strong> en Dinamarca desde edades tempranas. Ambos usan el alfabeto latino y expresan identidad cultural.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">2. Música</h3>
+            <p>
+              En Dinamarca conocimos artistas y bandas como <strong>Aqua</strong>, <strong>Lukas Graham</strong>, <strong>MØ</strong>, <strong>Volbeat</strong>, <strong>Michael Learns to Rock</strong> y <strong>D-A-D</strong>, junto a sus festivales; en Argentina destacamos el <strong>tango</strong>, el <strong>folklore</strong> (zamba, chacarera, chamamé), el <strong>rock nacional</strong>, la cumbia y la música urbana.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">3. Tiempo libre</h3>
+            <p>
+              En Dinamarca sobresalen el uso cotidiano de la <strong>bicicleta</strong>, las actividades al aire libre y el concepto de <strong>“hygge”</strong>; en Argentina tienen gran peso el <strong>fútbol</strong> y las reuniones familiares y con amigos, compartiendo el gusto por la música, el deporte y el encuentro social.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-rule bg-paper">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                <th class="p-2.5">Español</th>
+                <th class="p-2.5">Danés</th>
+                <th class="p-2.5">Español</th>
+                <th class="p-2.5">Danés</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rule">
+              <tr>
+                <td class="p-2.5">Hola</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Hej</td>
+                <td class="p-2.5">Familia</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Familie</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Gracias</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Tak</td>
+                <td class="p-2.5">Amigos</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Venner</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Sí / No</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Ja / Nej</td>
+                <td class="p-2.5">Música / Bicicleta</td>
+                <td class="p-2.5 font-semibold text-slateBlue">Musik / Cykel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CARRUSEL DE INGLÉS -->
+        <figure class="editorial-carousel" data-carousel-id="ingles">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-slateBlue">Carrusel · Inglés</span>
+            <div class="flex items-center gap-2">
+              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
+                Subir foto diapositiva
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'ingles')" />
+              </label>
+              <button type="button" onclick="clearCarouselSlideImage('ingles')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
+                Limpiar foto
+              </button>
+              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.">
+              <img src="musica.jpg" alt="Language and music in Denmark and Argentina" />
+            </div>
+            <div class="carousel-slide" data-caption="Tiempo libre, vida al aire libre, bicicleta, fútbol y encuentros sociales.">
+              <img src="free.jpg" alt="Free time and daily routines in Denmark and Argentina" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span class="carousel-caption" contenteditable="false">Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('ingles', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Anterior
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('ingles', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('ingles', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('ingles', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <!-- MATERIA IV: INTRODUCCIÓN A LA QUÍMICA -->
+    <article id="mat-04" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-terracotta">Sección IV · Introducción a la Química</span>
+        <span class="text-inkMuted">Hidrocarburos, Reservas y Energías Alternativas</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Hidrocarburos, yacimientos en Argentina y Dinamarca y energías renovables
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Hidrocarburos y nomenclatura</h3>
+            <p>
+              Estudiamos los <strong>hidrocarburos</strong> (compuestos de <strong>carbono</strong> e <strong>hidrógeno</strong> presentes en el petróleo, el gas natural y múltiples productos cotidianos) y su clasificación: <strong>alcanos</strong> (enlaces simples, sufijo <em>-ano</em>: metano CH₄, etano C₂H₆, propano C₃H₈, butano C₄H₁₀, pentano C₅H₁₂, hexano C₆H₁₄), <strong>alquenos</strong> (enlace doble, sufijo <em>-eno</em>) y <strong>alquinos</strong> (enlace triple, sufijo <em>-ino</em>), con prefijos del 1 al 10 (<em>Met-</em> a <em>Dec-</em>) y fórmulas desarrollada, semidesarrollada y molecular.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Reservas, impacto y energías alternativas</h3>
+            <p>
+              Comparamos las cinco cuencas productivas de <strong>Argentina</strong> (Neuquina con <strong>Vaca Muerta</strong>, Golfo San Jorge, Austral, Cuyana y Noroeste) con los campos del <strong>mar del Norte</strong> en <strong>Dinamarca</strong> (21 campos y unas 57 plataformas, como <strong>Tyra, Halfdan, Gorm, Skjold y Valdemar</strong>). Analizamos ventajas y desventajas de los combustibles fósiles (emisión de CO₂, cambio climático, contaminación) y el impulso a energías alternativas: eólica (54% del suministro eléctrico danés en 2024 y ~79,7% renovable preliminar en 2025), solar, hidroeléctrica, biomasa/biogás, geotérmica e hidrógeno.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARRUSEL DE QUÍMICA -->
+        <figure class="editorial-carousel" data-carousel-id="quimica">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-terracotta">Carrusel · Introducción a la Química</span>
+            <div class="flex items-center gap-2">
+              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
+                Subir foto diapositiva
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'quimica')" />
+              </label>
+              <button type="button" onclick="clearCarouselSlideImage('quimica')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
+                Limpiar foto
+              </button>
+              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Hidrocarburos, extracción energética y cuencas productivas de petróleo y gas.">
+              <img src="petroeo.jpg" alt="Hidrocarburos y cuencas energéticas" />
+            </div>
+            <div class="carousel-slide" data-caption="Aerogeneradores, energía solar y transición hacia energías alternativas.">
+              <img src="molino.webp" alt="Energías renovables y alternativas" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span class="carousel-caption" contenteditable="false">Hidrocarburos, extracción energética y cuencas productivas de petróleo y gas.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('quimica', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Anterior
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('quimica', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('quimica', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('quimica', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <!-- MATERIA V: LITERATURA -->
+    <article id="mat-05" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-ochre">Sección V · Literatura</span>
+        <span class="text-inkMuted">Realismo Mágico, Memoria y Cuentos Universales</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Realismo mágico, Gabriel García Márquez, María Teresa Andruetto y Hans Christian Andersen
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Realismo mágico y García Márquez</h3>
+            <p>
+              Estudiamos el <strong>realismo mágico</strong> (mezcla de situaciones cotidianas con elementos fantásticos narrados con naturalidad) y a <strong>Gabriel García Márquez</strong> (nacido en 1927, autor de <em>Cien años de soledad</em>, Premio Nobel de Literatura en 1982), analizando su discurso <em>“La soledad de América Latina”</em> sobre la identidad, los problemas y la resistencia latinoamericana.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">“Lecciones de piano”</h3>
+            <p>
+              Leímos <em>“Lecciones de piano”</em> de la escritora argentina <strong>María Teresa Andruetto</strong>, donde los recuerdos de infancia en torno al piano y a lecturas como <em>“La vendedora de fósforos”</em> muestran cómo los libros y vivencias de la niñez permanecen en la memoria a lo largo de la vida.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Hans Christian Andersen</h3>
+            <p>
+              Abordamos al escritor danés <strong>Hans Christian Andersen</strong> (Odense, 1805 – Copenhague, 1875) y cuentos como <em>El patito feo</em>, <em>La sirenita</em>, <em>El soldadito de plomo</em>, <em>La vendedora de fósforos</em> y <em>La reina de las nieves</em>, que tratan temas profundos como la pobreza, la soledad, el rechazo, los sueños y la esperanza.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARRUSEL DE LITERATURA -->
+        <figure class="editorial-carousel" data-carousel-id="literatura">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-ochre">Carrusel · Literatura</span>
+            <div class="flex items-center gap-2">
+              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
+                Subir foto diapositiva
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'literatura')" />
+              </label>
+              <button type="button" onclick="clearCarouselSlideImage('literatura')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
+                Limpiar foto
+              </button>
+              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Realismo mágico y obra de Gabriel García Márquez en el contexto latinoamericano.">
+              <img src="bigote.jpg" alt="Realismo mágico y Gabriel García Márquez" />
+            </div>
+            <div class="carousel-slide" data-caption="Memoria, lectura y cuentos clásicos: “Lecciones de piano” y Hans Christian Andersen.">
+              <img src="libro.jpg" alt="Lecciones de piano y cuentos de Hans Christian Andersen" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span class="carousel-caption" contenteditable="false">Realismo mágico y obra de Gabriel García Márquez en el contexto latinoamericano.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('literatura', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Anterior
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('literatura', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('literatura', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('literatura', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <!-- MATERIA VI: SOCIOLOGÍA -->
+    <article id="mat-06" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-olive">Sección VI · Sociología</span>
+        <span class="text-inkMuted">Estado Liberal, Estado de Bienestar y Anomia Social</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Modelos de Estado, política monetaria, anomia y violencia e inseguridad
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Estado Liberal, política monetaria y Bienestar</h3>
+            <p>
+              Estudiamos el <strong>Estado Liberal</strong> (siglos XVIII–XIX, vida, libertad, propiedad privada, <em>“laissez-faire”</em>, precios por oferta y demanda y riesgo empresario), la <strong>política monetaria</strong> del Banco Central (<strong>expansiva</strong> o <strong>restrictiva</strong>) y el <strong>Estado de Bienestar</strong> (siglo XX, garantía de educación, salud, seguridad social, jubilaciones y protección frente al desempleo financiadas principalmente con impuestos).
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Anomia social y violencia e inseguridad</h3>
+            <p>
+              Analizamos la <strong>anomia social</strong> según <strong>Émile Durkheim</strong> (debilitamiento de las normas sociales) y <strong>Robert K. Merton</strong> (tensión entre metas y medios, con las adaptaciones de <strong>conformidad, innovación, ritualismo, retraimiento y rebelión</strong>), aplicando estos conceptos a la problemática de la <strong>violencia e inseguridad</strong>, sus causas sociales, el rol del Estado y la ciudadanía y medidas integrales de prevención.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MATERIA VII: ECONOMÍA POLÍTICA -->
+    <article id="mat-07" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-ochre">Sección VII · Economía Política</span>
+        <span class="text-inkMuted">Escasez, Bienes, Circuitos Económicos y Estado</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Conceptos económicos básicos, necesidades, bienes, mercado y rol del Estado
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Escasez, ramas, necesidades y bienes</h3>
+            <p>
+              Aprendimos que la <strong>economía</strong> administra recursos limitados frente a necesidades ilimitadas (<strong>principio de escasez</strong> y <strong>costo de oportunidad</strong>). Distinguimos <strong>microeconomía</strong> y <strong>macroeconomía</strong>, clasificamos <strong>necesidades</strong> (primarias, secundarias, individuales, privadas y públicas) y estudiamos los <strong>bienes económicos</strong> (muebles, inmuebles, complementarios, sustitutivos, de consumo y de capital) y los <strong>servicios</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Factores, circulación y variables macroeconómicas</h3>
+            <p>
+              Recorrimos los <strong>factores de producción</strong> (tierra, trabajo, capital y organización empresarial), el circuito <strong>Producción → Distribución → Consumo</strong>, el funcionamiento del <strong>mercado</strong> (oferta, demanda y precio), las funciones del <strong>dinero</strong>, el <strong>ahorro</strong> y la <strong>inversión</strong>, además de la <strong>inflación</strong>, el <strong>desempleo</strong>, el <strong>crecimiento económico</strong> y el cobro de <strong>impuestos</strong> por parte del Estado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MATERIA VIII: POLÍTICA Y CIUDADANÍA -->
+    <article id="mat-08" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-slateBlue">Sección VIII · Política y Ciudadanía</span>
+        <span class="text-inkMuted">Inmigración Danesa, Participación y Arte Político</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Vínculos históricos entre Dinamarca y Argentina, ciudadanía y arte político
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Inmigración danesa y actores políticos</h3>
+            <p>
+              Conocimos que las relaciones oficiales entre Dinamarca y Argentina iniciaron el <strong>20 de enero de 1841</strong> y que desde la segunda mitad del siglo XIX inmigrantes daneses se asentaron en localidades bonaerenses como <strong>Tandil, Tres Arroyos, Necochea y Coronel Dorrego</strong> (con figuras como <strong>Hans Fugl</strong>), creando escuelas, iglesias y asociaciones. Analizamos también los <strong>movimientos sociales</strong>, los <strong>partidos políticos</strong> (y el multipartidismo danés) y las <strong>políticas culturales</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Cultura, intercambio y arte político</h3>
+            <p>
+              Diferenciamos el <strong>arte cultural</strong> (costumbres, tradiciones e identidad de cada sociedad, como tango, folklore, mate y fiestas en Argentina, o diseño, arquitectura, bicicleta y <em>hygge</em> en Dinamarca) del <strong>arte político</strong> y la <strong>música política</strong>, que expresan ideas, críticas sociales y posturas sobre la ciudadanía y el poder.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MATERIA IX: HISTORIA -->
+    <article id="mat-09" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-terracotta">Sección IX · Historia</span>
+        <span class="text-inkMuted">Capitalismo, Socialismo y Guerra Fría (1947–1991)</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Capitalismo, socialismo y el conflicto bipolar de la Guerra Fría
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Dos sistemas y dos bloques</h3>
+            <p>
+              Comparamos el <strong>capitalismo</strong> (propiedad privada, mercado, competencia y ganancia, liderado por <strong>Estados Unidos</strong> y la <strong>OTAN</strong> en 1949) con el <strong>socialismo</strong> (propiedad estatal o colectiva, economía planificada y distribución más igualitaria, liderado por la <strong>Unión Soviética</strong> y el <strong>Pacto de Varsovia</strong> en 1955). Estudiamos la <strong>Guerra Fría</strong> (1947–1991), la <strong>carrera armamentista</strong>, la <strong>carrera espacial</strong> (<em>Sputnik 1</em> en 1957, Yuri Gagarin en 1961 y <em>Apollo 11</em> en 1969), la <strong>propaganda</strong> y los <strong>conflictos indirectos</strong> (Corea y Vietnam).
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Crisis y fin de la Guerra Fría</h3>
+            <p>
+              Analizamos la división de Alemania, la construcción del <strong>Muro de Berlín (1961)</strong> y la <strong>Crisis de los Misiles en Cuba (1962)</strong>. Finalmente estudiamos el final del período: las reformas de <strong>Mijaíl Gorbachov</strong> en 1985 (<strong>Perestroika</strong> y <strong>Glasnost</strong>), la <strong>caída del Muro de Berlín el 9 de noviembre de 1989</strong>, la reunificación alemana (1990) y la <strong>disolución de la Unión Soviética en 1991</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-rule bg-paper">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                <th class="p-3">Aspecto</th>
+                <th class="p-3">Capitalismo (Bloque Occidental)</th>
+                <th class="p-3">Socialismo (Bloque Oriental)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rule">
+              <tr>
+                <td class="p-3 font-semibold">Líder y alianza militar</td>
+                <td class="p-3">Estados Unidos · OTAN (1949)</td>
+                <td class="p-3">Unión Soviética (URSS) · Pacto de Varsovia (1955)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Organización económica</td>
+                <td class="p-3">Propiedad privada, mercado y competencia.</td>
+                <td class="p-3">Propiedad estatal o colectiva y planificación estatal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CARRUSEL DE HISTORIA -->
+        <figure class="editorial-carousel" data-carousel-id="historia">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-terracotta">Carrusel · Historia</span>
+            <div class="flex items-center gap-2">
+              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
+                Subir foto diapositiva
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'historia')" />
+              </label>
+              <button type="button" onclick="clearCarouselSlideImage('historia')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
+                Limpiar foto
+              </button>
+              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Bipolaridad de la Guerra Fría, carrera espacial y tensión entre bloques.">
+              <img src="guerra.webp" alt="Guerra Fría y carrera espacial" />
+            </div>
+            <div class="carousel-slide" data-caption="Muro de Berlín (1961–1989), Perestroika y Glasnost y fin del bloque soviético en 1991.">
+              <img src="muro.jpg" alt="Muro de Berlín y fin de la Guerra Fría" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+              <span class="carousel-caption" contenteditable="false">Bipolaridad de la Guerra Fría, carrera espacial y tensión entre bloques.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('historia', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Anterior
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('historia', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('historia', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('historia', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+<article id="mat-10" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <span class="font-bold text-olive">Sección X · Matemática</span>
+        <span class="text-inkMuted">Estadística y Representación de Datos</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
+        <div>
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Estadística y representación de datos: medidas de tendencia central, frecuencias y gráficos
+          </h2>
+        </div>
+
+        <p>
+          La <strong>estadística</strong> es la rama de la matemática que permite recopilar, organizar, representar, analizar e interpretar datos para obtener conclusiones fundamentadas en situaciones cotidianas (encuestas, notas escolares, temperaturas, precipitaciones, población o precios). Además, diferenciamos entre <strong>población</strong> (conjunto total de elementos a estudiar) y <strong>muestra</strong> (subgrupo seleccionado para el estudio), así como entre <strong>variables</strong> (características que cambian entre elementos, como edad, altura, horas de estudio o notas) y <strong>datos</strong> (los valores obtenidos).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">1. Media, mediana y moda</h3>
+            <p>
+              Son <strong>medidas de tendencia central</strong> que resumen un conjunto de datos:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+              <li><strong>Media aritmética (promedio):</strong> suma de todos los valores dividida por la cantidad de datos (o $rac{\sum (	ext{valor} 	imes 	ext{frecuencia})}{	ext{frecuencia total}}$ en tablas de frecuencia). Ej.: en $10, 9, \dots, 0$, la suma es $55$ entre $11$ datos $
+ightarrow$ <strong>Media = 5</strong>.</li>
+              <li><strong>Mediana:</strong> valor central con los datos ordenados de menor a mayor. Si la cantidad es impar, es el centro exacto (en $13$ datos ordenados, posición $rac{13+1}{2} = 7$, valor <strong>750</strong>); si es par, se promedian los dos centrales (en $2, 4, 6, 8$: $rac{4+6}{2} = \mathbf{5}$).</li>
+              <li><strong>Moda:</strong> valor que más veces se repite. Puede haber una moda (en $2, 4, 7, 7, 5, 7, 3, 1$, la moda es <strong>7</strong>), dos o más modas, o ninguna.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">2. Tablas, frecuencias e intervalos</h3>
+            <p>
+              Las <strong>tablas de frecuencia</strong> ordenan datos y facilitan cálculos y gráficos. Distinguimos tres tipos de frecuencia:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+              <li><strong>Frecuencia absoluta:</strong> cantidad de veces que aparece un valor (ej.: si $7$ alumnos sacaron $6$, su frecuencia absoluta es $7$).</li>
+              <li><strong>Frecuencia acumulada:</strong> suma progresiva de frecuencias hasta un valor dado.</li>
+              <li><strong>Frecuencia relativa:</strong> proporción respecto del total en fracción, decimal o porcentaje (ej.: $rac{7}{36}  pprox 0,194  pprox \mathbf{19,4\%}$).</li>
+            </ul>
+            <p class="text-sm">
+              Cuando hay muchos datos distintos, se agrupan en <strong>intervalos</strong> (como $0	ext{–}10$, $11	ext{–}20$, $\dots$, $81	ext{–}90$).
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">3. Gráficos, ejes e interpretación</h3>
+            <p>
+              Para construir e interpretar un gráfico identificamos variables, valores, escalas, unidades y título, ubicando categorías o períodos en el <strong>eje horizontal (X)</strong> y cantidades o frecuencias en el <strong>eje vertical (Y)</strong>:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+              <li><strong>Gráfico de barras:</strong> altura proporcional a la frecuencia (ej.: horas de estudio).</li>
+              <li><strong>Gráfico de líneas:</strong> puntos unidos por líneas para ver variaciones (ej.: precipitaciones mensuales, de $200$ en diciembre a $620$ en julio).</li>
+              <li><strong>Gráfico circular:</strong> sectores proporcionales al porcentaje del total.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="overflow-x-auto border border-rule bg-paper">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                  <th class="p-3">Horas de estudio</th>
+                  <th class="p-3">Frecuencia</th>
+                  <th class="p-3">Horas × Frecuencia</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="p-3 font-semibold">0 horas</td>
+                  <td class="p-3">12</td>
+                  <td class="p-3">0</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">1 hora (Moda)</td>
+                  <td class="p-3">42</td>
+                  <td class="p-3">42</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">2 horas (Mediana)</td>
+                  <td class="p-3">30</td>
+                  <td class="p-3">60</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">3 horas</td>
+                  <td class="p-3">16</td>
+                  <td class="p-3">48</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">4 horas</td>
+                  <td class="p-3">10</td>
+                  <td class="p-3">40</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">5 horas</td>
+                  <td class="p-3">4</td>
+                  <td class="p-3">20</td>
+                </tr>
+                <tr class="bg-paperAlt/60 font-semibold">
+                  <td class="p-3">Total</td>
+                  <td class="p-3">114 estudiantes</td>
+                  <td class="p-3">210 → Media ≈ 1,84 h/día</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-paper border border-rule p-4 space-y-3 text-sm">
+            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Proceso de un estudio estadístico</h3>
+            <ol class="list-decimal pl-5 space-y-1.5">
+              <li><strong>Recolección de datos:</strong> encuestas, mediciones u observaciones.</li>
+              <li><strong>Organización:</strong> ordenar datos y volcarlos en tablas.</li>
+              <li><strong>Clasificación:</strong> agrupar por categorías, valores o intervalos.</li>
+              <li><strong>Cálculo:</strong> obtener media, mediana y moda.</li>
+              <li><strong>Representación:</strong> construir gráficos claros con escalas y ejes definidos.</li>
+              <li><strong>Interpretación:</strong> comparar valores, detectar máximos, mínimos y tendencias para sacar conclusiones.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CLAVE / PIN PARA MODO EDICIÓN                              -->
+  <!-- ===================================================================== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[1px] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="bg-paperLight border-2 border-ink max-w-md w-full p-6 sm:p-7 shadow-xl">
+      <div class="border-b border-ink pb-3 mb-4 flex items-center justify-between">
+        <div>
+          <span class="font-sans text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Control de Edición del Grupo</span>
+          <h3 id="pinModalTitle" class="font-display font-bold text-2xl text-ink mt-0.5">Desbloquear edición</h3>
+        </div>
+        <button type="button" onclick="closePinModal()" class="font-sans text-xs uppercase tracking-wider text-inkMuted hover:text-ink">
+          Cerrar
+        </button>
+      </div>
+
+      <p id="pinModalDesc" class="text-sm text-inkMuted leading-relaxed mb-4">
+        Ingresá la clave o PIN del equipo para habilitar la edición de integrantes.
+      </p>
+
+      <form onsubmit="submitPinForm(event)" class="space-y-4">
+        <div>
+          <label for="pinInput" class="font-sans text-[11px] uppercase tracking-wider font-semibold text-ink block mb-1">
+            Clave o PIN del grupo
+          </label>
+          <input
+            id="pinInput"
+            type="password"
+            autocomplete="off"
+            required
+            placeholder="Ej. 2026"
+            class="w-full font-sans text-sm px-3 py-2 bg-paper border border-ink text-ink focus:outline-none focus:border-terracotta"
+          />
+        </div>
+
+        <p id="pinErrorMsg" class="hidden font-sans text-xs text-terracotta font-medium"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-rule">
+          <button type="button" onclick="closePinModal()" class="font-sans text-xs uppercase tracking-wider px-3.5 py-2 border border-rule text-inkMuted hover:border-ink hover:text-ink transition-colors">
+            Cancelar
+          </button>
+          <button type="submit" id="pinSubmitBtn" class="font-sans text-xs uppercase tracking-wider font-semibold px-4 py-2 bg-ink text-paper hover:bg-terracotta transition-colors">
+            Confirmar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COLOFÓN Y PIE DE REVISTA                                              -->
+  <!-- ===================================================================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-14">
+    <div class="double-rule mb-6"></div>
+    <div class="bg-paperAlt border border-rule p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Colofón de la Edición</span>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">¿Qué aprendimos este año? — Revista Anual de Curso</h2>
+        <p class="text-sm text-inkMuted mt-1">
+          Publicación elaborada por nuestro equipo estudiantil · Ciclo Lectivo 2026 · Diez materias integradas.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 font-sans text-xs no-print">
+        <a href="#portada" onclick="exitFocusModeIfActive()" class="px-4 py-2 border border-ink text-ink uppercase tracking-wider font-semibold hover:bg-ink hover:text-paper transition-colors">
+          Volver arriba
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TEAM_STORAGE_KEY = 'revista_anual_integrantes_2026';
+    const PIN_STORAGE_KEY = 'revista_anual_pin_grupo_2026';
+    const CAROUSEL_STORAGE_KEY = 'revista_anual_carruseles_2026';
+    const EDITORIAL_YOUTUBE_KEY = 'revista_anual_editorial_youtube_2026';
+
+    let isEditUnlocked = false;
+    const carouselState = {
+      geografia: 0,
+      ingles: 0,
+      quimica: 0,
+      literatura: 0,
+      historia: 0
+    };
+
+    const EDITABLE_IDS = [
+      'team-school',
+      'team-course',
+      'team-country',
+      'member-1-name',
+      'member-1-role',
+      'member-2-name',
+      'member-2-role',
+      'member-3-name',
+      'member-3-role',
+      'member-4-name',
+      'member-4-role',
+      'member-5-name',
+      'member-5-role',
+      'editorialYoutubeCaption'
+    ];
+
+    const DEFAULT_TEAM_VALUES = {};
+    EDITABLE_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) DEFAULT_TEAM_VALUES[id] = el.innerText;
+    });
+
+    /**
+     * Extrae un ID válido de video de YouTube de 11 caracteres desde una URL o ID directo.
+     */
+    function extractYoutubeId(input) {
+      if (!input) return '';
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+        return trimmed;
+      }
+      const patterns = [
+        /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const match = trimmed.match(re);
+        if (match && match[1]) return match[1];
+      }
+      return '';
+    }
+
+    function renderEditorialYoutube(videoId) {
+      const iframe = document.getElementById('editorialYoutubeIframe');
+      const placeholder = document.getElementById('editorialYoutubePlaceholder');
+      const input = document.getElementById('youtubeUrlInput');
+
+      if (!iframe || !placeholder) return;
+
+      if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+        iframe.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        if (input && !input.value.trim()) {
+          input.value = `https://www.youtube.com/watch?v=${videoId}`;
+        }
+      } else {
+        iframe.removeAttribute('src');
+        iframe.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function loadEditorialYoutube() {
+      const box = document.getElementById('editorialYoutubeBox');
+      const defaultAttr = box ? (box.dataset.defaultYoutube || '').trim() : '';
+      let savedId = '';
+
+      try {
+        savedId = localStorage.getItem(EDITORIAL_YOUTUBE_KEY) || '';
+      } catch (e) {}
+
+      const activeId = extractYoutubeId(savedId) || extractYoutubeId(defaultAttr);
+      renderEditorialYoutube(activeId);
+    }
+
+    function applyEditorialYoutubeFromInput() {
+      if (!isEditUnlocked) return;
+      const input = document.getElementById('youtubeUrlInput');
+      const errMsg = document.getElementById('youtubeStatusMsg');
+      if (!input) return;
+
+      const videoId = extractYoutubeId(input.value);
+      if (!videoId) {
+        if (errMsg) {
+          errMsg.textContent = 'Ingresá un enlace válido de YouTube o un ID de 11 caracteres.';
+          errMsg.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errMsg) errMsg.classList.add('hidden');
+      try {
+        localStorage.setItem(EDITORIAL_YOUTUBE_KEY, videoId);
+      } catch (e) {}
+      renderEditorialYoutube(videoId);
+    }
+
+    function clearEditorialYoutube() {
+      if (!isEditUnlocked) return;
+      const input = document.getElementById('youtubeUrlInput');
+      const errMsg = document.getElementById('youtubeStatusMsg');
+      if (input) input.value = '';
+      if (errMsg) errMsg.classList.add('hidden');
+      try {
+        localStorage.removeItem(EDITORIAL_YOUTUBE_KEY);
+      } catch (e) {}
+      renderEditorialYoutube('');
+    }
+
+    function getSavedCarouselMap() {
+      try {
+        const raw = localStorage.getItem(CAROUSEL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCarouselMap(map) {
+      try {
+        localStorage.setItem(CAROUSEL_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function applySavedCarouselImages() {
+      const savedMap = getSavedCarouselMap();
+      document.querySelectorAll('.editorial-carousel').forEach((carousel) => {
+        const id = carousel.dataset.carouselId;
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        slides.forEach((slide, idx) => {
+          const img = slide.querySelector('img');
+          if (!img) return;
+          const key = `${id}_${idx}`;
+          const customDataUrl = savedMap[key];
+          if (customDataUrl) {
+            img.src = customDataUrl;
+          }
+        });
+      });
+    }
+
+    function renderCarousel(id) {
+      const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
+      if (!carousel) return;
+      const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+      const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+      const counter = carousel.querySelector('.carousel-counter');
+      const captionEl = carousel.querySelector('.carousel-caption');
+      if (!slides.length) return;
+
+      const currentIndex = ((carouselState[id] || 0) % slides.length + slides.length) % slides.length;
+      carouselState[id] = currentIndex;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('is-active', idx === currentIndex);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentIndex);
+        dot.classList.toggle('bg-ink', idx === currentIndex);
+        dot.classList.toggle('bg-transparent', idx !== currentIndex);
+      });
+      if (counter) {
+        counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      }
+      if (captionEl) {
+        const activeSlide = slides[currentIndex];
+        captionEl.textContent = activeSlide.dataset.caption || activeSlide.querySelector('img')?.alt || '';
+      }
+    }
+
+    function stepCarousel(id, delta) {
+      carouselState[id] = (carouselState[id] || 0) + delta;
+      renderCarousel(id);
+    }
+
+    function goToCarouselSlide(id, index) {
+      carouselState[id] = index;
+      renderCarousel(id);
+    }
+
+    function uploadCarouselSlideImage(event, id) {
+      if (!isEditUnlocked) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
+        if (!carousel) return;
+        const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+        const idx = carouselState[id] || 0;
+        const img = slides[idx] && slides[idx].querySelector('img');
+        if (!img) return;
+
+        img.src = reader.result;
+        const map = getSavedCarouselMap();
+        map[`${id}_${idx}`] = reader.result;
+        saveCarouselMap(map);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearCarouselSlideImage(id) {
+      if (!isEditUnlocked) return;
+      const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
+      if (!carousel) return;
+      const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+      const idx = carouselState[id] || 0;
+      const img = slides[idx] && slides[idx].querySelector('img');
+      if (img) {
+        img.removeAttribute('src');
+      }
+      const map = getSavedCarouselMap();
+      delete map[`${id}_${idx}`];
+      saveCarouselMap(map);
+    }
+
+    function applyEditLockState(unlocked) {
+      isEditUnlocked = unlocked;
+      document.body.classList.toggle('is-editing-unlocked', unlocked);
+      EDITABLE_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('contenteditable', unlocked ? 'true' : 'false');
+      });
+      document.querySelectorAll('.carousel-caption').forEach((cap) => {
+        cap.setAttribute('contenteditable', unlocked ? 'true' : 'false');
+      });
+      const authBtn = document.getElementById('editAuthBtn');
+      if (authBtn) {
+        if (unlocked) {
+          authBtn.textContent = 'Bloquear edición';
+          authBtn.classList.remove('border-terracotta', 'text-terracotta');
+          authBtn.classList.add('bg-terracotta', 'border-terracotta', 'text-paper');
+        } else {
+          authBtn.textContent = 'Modo Edición';
+          authBtn.classList.remove('bg-terracotta', 'text-paper');
+          authBtn.classList.add('border-terracotta', 'text-terracotta');
+        }
+      }
+    }
+
+    function handleEditAuthClick() {
+      if (isEditUnlocked) {
+        saveTeamData();
+        applyEditLockState(false);
+        return;
+      }
+      openPinModal();
+    }
+
+    function openPinModal() {
+      const modal = document.getElementById('pinModal');
+      const title = document.getElementById('pinModalTitle');
+      const desc = document.getElementById('pinModalDesc');
+      const submitBtn = document.getElementById('pinSubmitBtn');
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinErrorMsg');
+
+      let storedPin = null;
+      try {
+        storedPin = localStorage.getItem(PIN_STORAGE_KEY);
+      } catch (e) {}
+
+      err.classList.add('hidden');
+      input.value = '';
+
+      if (!storedPin) {
+        title.textContent = 'Crear clave del grupo';
+        desc.textContent = 'Esta revista se abre bloqueada para visitantes. Definí una clave o PIN de equipo para habilitar la edición de integrantes y contenido en este navegador.';
+        submitBtn.textContent = 'Crear clave y editar';
+      } else {
+        title.textContent = 'Desbloquear edición';
+        desc.textContent = 'Ingresá la clave o PIN del grupo para habilitar los campos editables.';
+        submitBtn.textContent = 'Desbloquear';
+      }
+
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function submitPinForm(event) {
+      event.preventDefault();
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinErrorMsg');
+      const entered = input.value.trim();
+      if (!entered) return;
+
+      let storedPin = null;
+      try {
+        storedPin = localStorage.getItem(PIN_STORAGE_KEY);
+      } catch (e) {}
+
+      if (!storedPin) {
+        if (entered.length < 4) {
+          err.textContent = 'Elegí una clave de al menos 4 caracteres.';
+          err.classList.remove('hidden');
+          return;
+        }
+        try {
+          localStorage.setItem(PIN_STORAGE_KEY, entered);
+        } catch (e) {}
+        closePinModal();
+        applyEditLockState(true);
+        return;
+      }
+
+      if (entered === storedPin) {
+        closePinModal();
+        applyEditLockState(true);
+      } else {
+        err.textContent = 'Clave incorrecta. La revista permanece en modo solo lectura.';
+        err.classList.remove('hidden');
+        input.select();
+      }
+    }
+
+    function loadTeamData() {
+      try {
+        const raw = localStorage.getItem(TEAM_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        EDITABLE_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && parsed[id]) {
+            el.innerText = parsed[id];
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveTeamData() {
+      if (!isEditUnlocked) return;
+      try {
+        const payload = {};
+        EDITABLE_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) payload[id] = el.innerText.trim();
+        });
+        localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(payload));
+        const status = document.getElementById('saveStatus');
+        if (status) {
+          status.textContent = 'Datos guardados en este navegador';
+          setTimeout(() => {
+            status.textContent = 'Modo edición activo · Hacé clic para editar';
+          }, 2800);
+        }
+      } catch (e) {}
+    }
+
+    function resetTeamData() {
+      if (!isEditUnlocked) return;
+      try {
+        localStorage.removeItem(TEAM_STORAGE_KEY);
+      } catch (e) {}
+      EDITABLE_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && DEFAULT_TEAM_VALUES[id]) {
+          el.innerText = DEFAULT_TEAM_VALUES[id];
+        }
+      });
+      const status = document.getElementById('saveStatus');
+      if (status) {
+        status.textContent = 'Campos restablecidos';
+        setTimeout(() => {
+          status.textContent = 'Modo edición activo · Hacé clic para editar';
+        }, 2400);
+      }
+    }
+
+    EDITABLE_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('blur', saveTeamData);
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const bar = document.getElementById('readingRule');
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.editorial-reveal').forEach((el) => observer.observe(el));
+
+    const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    const chapters = Array.from(document.querySelectorAll('.subject-chapter'));
+    let isFocusMode = false;
+    let activeChapterIndex = 0;
+
+    function filterEditorialContent() {
+      const input = document.getElementById('editorialSearch');
+      const clearBtn = document.getElementById('clearSearch');
+      const query = input.value.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', query.length === 0);
+
+      if (isFocusMode && query.length > 0) {
+        toggleFocusMode();
+      }
+
+      document.querySelectorAll('.subject-chapter').forEach((chapter) => {
+        const matches = !query || chapter.innerText.toLowerCase().includes(query);
+        chapter.style.display = matches ? 'block' : 'none';
+        if (matches) chapter.classList.add('is-visible');
+      });
+    }
+
+    function resetEditorialSearch() {
+      const input = document.getElementById('editorialSearch');
+      input.value = '';
+      filterEditorialContent();
+    }
+
+    function renderActiveChapter() {
+      chapters.forEach((chap, index) => {
+        const active = index === activeChapterIndex;
+        chap.classList.toggle('is-active-chapter', active);
+        if (active) {
+          chap.style.display = 'block';
+          chap.classList.add('is-visible');
+        }
+      });
+      const indicator = document.getElementById('chapterIndicator');
+      if (indicator) {
+        indicator.textContent = `Materia ${ROMAN_NUMERALS[activeChapterIndex]} de X`;
+      }
+      const target = chapters[activeChapterIndex];
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleFocusMode() {
+      isFocusMode = !isFocusMode;
+      document.body.classList.toggle('single-section-mode', isFocusMode);
+      document.getElementById('focusControls').classList.toggle('hidden', !isFocusMode);
+      const btn = document.getElementById('focusModeBtn');
+      if (btn) {
+        btn.textContent = isFocusMode ? 'Ver todas' : 'Lectura por materia';
+      }
+      if (isFocusMode) {
+        activeChapterIndex = 0;
+        renderActiveChapter();
+      } else {
+        chapters.forEach((chap) => {
+          chap.classList.remove('is-active-chapter');
+          chap.style.display = 'block';
+          chap.classList.add('is-visible');
+        });
+      }
+    }
+
+    function exitFocusModeIfActive() {
+      if (isFocusMode) toggleFocusMode();
+    }
+
+    function jumpToChapter(index) {
+      if (isFocusMode) {
+        activeChapterIndex = index;
+        renderActiveChapter();
+      }
+    }
+
+    function navigateChapter(delta) {
+      activeChapterIndex = (activeChapterIndex + delta + chapters.length) % chapters.length;
+      renderActiveChapter();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePinModal();
+    });
+
+    loadTeamData();
+    loadEditorialYoutube();
+    applySavedCarouselImages();
+    Object.keys(carouselState).forEach((id) => renderCarousel(id));
+    applyEditLockState(false);
+  </script>
+</body>
+</html>
