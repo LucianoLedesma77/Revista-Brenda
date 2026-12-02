@@ -74,18 +74,7 @@
       height: 5px;
     }
 
-    [contenteditable="true"] {
-      outline: none;
-      border-bottom: 1px dashed #9A6B26;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    [contenteditable="true"]:hover,
-    [contenteditable="true"]:focus {
-      background-color: #FAF7F0;
-      border-bottom: 1px solid #8B261D;
-    }
-
-    /* Carrusel editorial sobrio para las 5 materias seleccionadas */
+    /* Carrusel editorial sobrio */
     .editorial-carousel {
       background-color: #EFE8D8;
       border: 1px solid #C8BFA8;
@@ -124,7 +113,7 @@
       border-color: #8B261D;
     }
 
-    /* Contenedor de video de YouTube en la sección editorial */
+    /* Contenedor de video local en la sección editorial */
     .editorial-video-frame {
       position: relative;
       width: 100%;
@@ -134,18 +123,12 @@
       overflow: hidden;
     }
 
-    .editorial-video-frame iframe {
+    .editorial-video-frame video {
       width: 100%;
       height: 100%;
-      border: 0;
+      object-fit: contain;
       display: block;
-    }
-
-    body:not(.is-editing-unlocked) .edit-only {
-      display: none !important;
-    }
-    body.is-editing-unlocked .read-only-badge {
-      display: none !important;
+      background-color: #1A1917;
     }
 
     .editorial-reveal {
@@ -231,15 +214,6 @@
         </div>
 
         <button
-          id="editAuthBtn"
-          type="button"
-          onclick="handleEditAuthClick()"
-          class="font-sans text-[11px] uppercase tracking-[0.12em] font-semibold px-3 py-1.5 border border-terracotta text-terracotta hover:bg-terracotta hover:text-paper transition-colors"
-        >
-          Modo Edición
-        </button>
-
-        <button
           id="focusModeBtn"
           type="button"
           onclick="toggleFocusMode()"
@@ -274,7 +248,7 @@
         <a href="#mat-07" onclick="jumpToChapter(6)" class="hover:text-terracotta whitespace-nowrap">VII. Economía</a>
         <a href="#mat-08" onclick="jumpToChapter(7)" class="hover:text-terracotta whitespace-nowrap">VIII. Política</a>
         <a href="#mat-09" onclick="jumpToChapter(8)" class="hover:text-terracotta whitespace-nowrap">IX. Historia</a>
-     <a href="#mat-10" onclick="jumpToChapter(9)" class="hover:text-terracotta whitespace-nowrap">X. Matemática</a>
+        <a href="#mat-10" onclick="jumpToChapter(9)" class="hover:text-terracotta whitespace-nowrap">X. Matemática</a>
       </div>
     </div>
   </nav>
@@ -289,7 +263,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECCIÓN 1: INTEGRANTES DEL EQUIPO (PROTEGIDO POR PIN DE EDICIÓN)      -->
+  <!-- SECCIÓN 1: INTEGRANTES DEL EQUIPO                                     -->
   <!-- ===================================================================== -->
   <section id="integrantes" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 editorial-reveal">
     <div class="bg-paperAlt border border-ink p-6 sm:p-8">
@@ -298,30 +272,21 @@
           <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Redacción y Edición</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Integrantes del equipo</h2>
         </div>
-        <div class="flex items-center gap-3 font-sans text-xs no-print">
-          <span class="read-only-badge text-inkMuted italic">Edición cerrada al público · Solo lectura</span>
-          <span id="saveStatus" class="edit-only text-olive italic">Modo edición activo · Hacé clic para editar</span>
-          <button type="button" onclick="saveTeamData()" class="edit-only px-3 py-1 bg-ink text-paper uppercase tracking-wider text-[11px] font-semibold hover:bg-olive transition-colors">
-            Guardar datos
-          </button>
-          <button type="button" onclick="resetTeamData()" class="edit-only px-2.5 py-1 border border-rule text-inkMuted uppercase tracking-wider text-[11px] hover:border-ink hover:text-ink transition-colors">
-            Restablecer
-          </button>
-        </div>
+        <span class="font-sans text-xs text-inkMuted italic">Edición oficial · Ciclo Lectivo 2026</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 pb-5 border-b border-rule text-sm">
         <div>
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">Institución Educativa</span>
-          <p id="team-school" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Escuela Secundaria / Politécnico</p>
+          <p class="font-serif font-semibold text-base text-ink py-0.5">EES N° 5 · Escuela de Educación Secundaria N° 5</p>
         </div>
         <div>
-          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">Curso y División</span>
-          <p id="team-course" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Curso y División · Ciclo Lectivo 2026</p>
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">Curso y Ciclo</span>
+          <p class="font-serif font-semibold text-base text-ink py-0.5">Proyecto Integrador Anual · Ciclo Lectivo 2026</p>
         </div>
         <div>
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-inkMuted block">País Asignado al Curso</span>
-          <p id="team-country" contenteditable="false" class="team-editable font-serif font-semibold text-base text-ink py-0.5">Reino de Dinamarca (comparado con Argentina)</p>
+          <p class="font-serif font-semibold text-base text-ink py-0.5">Reino de Dinamarca (comparado con Argentina)</p>
         </div>
       </div>
 
@@ -329,32 +294,32 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div class="bg-paperLight border border-rule p-3.5">
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Integrante 01</span>
-          <h3 id="member-1-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
-          <p id="member-1-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Coordinación editorial y redacción</p>
+          <h3 class="font-display font-bold text-base text-ink mt-1">Brenda Cartagena</h3>
+          <p class="font-sans text-xs text-inkMuted mt-1">Coordinación editorial y redacción</p>
         </div>
 
         <div class="bg-paperLight border border-rule p-3.5">
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-slateBlue font-semibold">Integrante 02</span>
-          <h3 id="member-2-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
-          <p id="member-2-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Investigación comparada Dinamarca y Argentina</p>
+          <h3 class="font-display font-bold text-base text-ink mt-1">Alma Pasquali</h3>
+          <p class="font-sans text-xs text-inkMuted mt-1">Investigación comparada Dinamarca y Argentina</p>
         </div>
 
         <div class="bg-paperLight border border-rule p-3.5">
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-olive font-semibold">Integrante 03</span>
-          <h3 id="member-3-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
-          <p id="member-3-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Sistematización de ciencias sociales</p>
+          <h3 class="font-display font-bold text-base text-ink mt-1">Aarón Martinez</h3>
+          <p class="font-sans text-xs text-inkMuted mt-1">Sistematización de ciencias sociales</p>
         </div>
 
         <div class="bg-paperLight border border-rule p-3.5">
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-ochre font-semibold">Integrante 04</span>
-          <h3 id="member-4-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
-          <p id="member-4-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Archivo documental e imágenes</p>
+          <h3 class="font-display font-bold text-base text-ink mt-1">Uriel Franco</h3>
+          <p class="font-sans text-xs text-inkMuted mt-1">Archivo documental e imágenes</p>
         </div>
 
         <div class="bg-paperLight border border-rule p-3.5">
           <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Integrante 05</span>
-          <h3 id="member-5-name" contenteditable="false" class="team-editable font-display font-bold text-base text-ink mt-1">Nombre y Apellido</h3>
-          <p id="member-5-role" contenteditable="false" class="team-editable font-sans text-xs text-inkMuted mt-1">Revisión de textos y cierre de edición</p>
+          <h3 class="font-display font-bold text-base text-ink mt-1">Candela Ruiz</h3>
+          <p class="font-sans text-xs text-inkMuted mt-1">Revisión de textos y cierre de edición</p>
         </div>
       </div>
     </div>
@@ -370,7 +335,7 @@
           <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Carta Editorial del Grupo</span>
           <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-1">Qué nos llevó a hacer esta revista y por qué</h2>
         </div>
-        <span class="font-sans text-xs italic text-inkMuted">Por el equipo de redacción</span>
+        <span class="font-sans text-xs italic text-inkMuted">Por el equipo de redacción · EES N° 5</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start text-[15.5px] sm:text-base leading-[1.78] text-ink">
@@ -383,71 +348,32 @@
             Como a nuestro curso le fue asignado el Reino de Dinamarca para ponerlo en diálogo con la Argentina, decidimos que ese cruce fuese uno de los hilos conductores de la publicación allí donde los programas lo proponían. Así, comparamos cómo ambos países producen y consumen cultura, cómo se conectan en la sociedad de la información, cómo organizan sus ciudades y territorios, qué idiomas y costumbres cotidianas los identifican, de qué modo aprovechan sus recursos energéticos y qué lazos históricos unieron a los inmigrantes daneses con nuestra provincia desde el siglo XIX.
           </p>
           <p>
-            Al mismo tiempo, entendimos que no todas las asignaturas respondían exclusivamente a esa comparación bilateral. Por eso, organizamos esta revista separando claramente cada materia y sus contenidos fundamentales —incluyendo nuestros recorridos por Literatura, Sociología, Economía Política e Historia, incluyendo ahora también Matemática según la pauta del proyecto— para mostrar con rigor y claridad todo lo que construimos durante el año.
+            Al mismo tiempo, entendimos que no todas las asignaturas respondían exclusivamente a esa comparación bilateral. Por eso, organizamos esta revista separando claramente cada materia y sus contenidos fundamentales —incluyendo nuestros recorridos por Literatura, Sociología, Economía Política, Historia y Matemática— para mostrar con rigor y claridad todo lo que construimos durante el año.
           </p>
         </div>
 
-        <!-- Columna derecha: video de YouTube con epígrafe para ocupar el espacio -->
+        <!-- Columna derecha: video local con epígrafe -->
         <div class="lg:col-span-5">
-          <figure
-            id="editorialYoutubeBox"
-            data-default-youtube=""
-            class="bg-[#EFE8D8] border border-rule"
-          >
+          <figure class="bg-[#EFE8D8] border border-rule">
             <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
-              <span class="font-bold text-terracotta">Video de YouTube · Editorial</span>
-              <button
-                type="button"
-                onclick="clearEditorialYoutube()"
-                class="edit-only px-2 py-0.5 border border-rule text-inkMuted hover:text-ink"
-              >
-                Quitar video
-              </button>
+              <span class="font-bold text-terracotta">Video Editorial · Producción Propia</span>
+              <span class="text-inkMuted text-[10px]">EES N° 5</span>
             </div>
 
-            <div id="editorialYoutubeViewport" class="editorial-video-frame">
-              <div id="editorialYoutubePlaceholder" class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-paper border-b border-rule">
-                <span class="font-sans text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Espacio reservado para video de YouTube</span>
-                <p class="font-display text-base text-ink mt-1.5">Ingresá aquí el enlace o ID de tu video de YouTube</p>
-                <p class="font-sans text-xs text-inkMuted mt-1 max-w-xs">
-                  Activá <strong>Modo Edición</strong> arriba para pegar la URL o el ID del video de YouTube y su epígrafe.
-                </p>
+            <div class="editorial-video-frame">
+              <video id="editorialLocalVideo" controls playsinline preload="metadata" poster="CICLO.jpg">
+                <source src="video.mp4" type="video/mp4" />
+                <source src="video.webm" type="video/webm" />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+
+            <figcaption class="p-4 text-xs text-inkMuted space-y-1">
+              <div>
+                <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+                <span>Registro audiovisual del recorrido anual y presentación de nuestra revista de curso.</span>
               </div>
-              <iframe
-                id="editorialYoutubeIframe"
-                class="hidden"
-                title="Video de YouTube de la sección editorial"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-            </div>
-
-            <div class="edit-only p-3.5 bg-paper border-b border-rule space-y-2">
-              <label for="youtubeUrlInput" class="font-sans text-[10px] uppercase tracking-wider font-semibold text-ink block">
-                Enlace o ID de YouTube
-              </label>
-              <div class="flex gap-2">
-                <input
-                  id="youtubeUrlInput"
-                  type="text"
-                  placeholder="Ej: https://youtu.be/dQw4w9WgXcQ o ID del video"
-                  class="flex-1 font-sans text-xs px-2.5 py-1.5 bg-paperLight border border-rule text-ink focus:outline-none focus:border-terracotta"
-                />
-                <button
-                  type="button"
-                  onclick="applyEditorialYoutubeFromInput()"
-                  class="font-sans text-[11px] uppercase tracking-wider font-semibold px-3 py-1.5 bg-ink text-paper hover:bg-terracotta transition-colors shrink-0"
-                >
-                  Cargar video
-                </button>
-              </div>
-              <p id="youtubeStatusMsg" class="hidden font-sans text-[11px] text-terracotta"></p>
-            </div>
-
-            <figcaption class="p-4 text-xs text-inkMuted">
-              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span id="editorialYoutubeCaption" contenteditable="false" class="team-editable">Registro audiovisual del recorrido anual y presentación de nuestra revista de curso.</span>
+             
             </figcaption>
           </figure>
         </div>
@@ -463,7 +389,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CUERPO PRINCIPAL: LAS 9 MATERIAS (SIN MATEMÁTICA)                     -->
+  <!-- CUERPO PRINCIPAL: LAS 10 MATERIAS                                     -->
   <!-- ===================================================================== -->
   <main id="materiasContainer" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 space-y-14">
 
@@ -486,14 +412,23 @@
           <div class="space-y-3">
             <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">1. Producción y consumo cultural</h3>
             <p>
-              En este tramo estudiamos cómo en <strong>Dinamarca</strong> la cultura se vincula con el diseño sencillo y funcional, la arquitectura, la literatura de Hans Christian Andersen, la producción audiovisual y el consumo en plataformas digitales. En <strong>Argentina</strong> observamos una producción cultural amplia y diversa —música, cine, teatro, literatura, artes visuales, televisión, radio y festivales— con fuerte presencia de la cultura digital y las plataformas.
+              En este tramo estudiamos cómo en <strong>Dinamarca</strong> la cultura se vincula con el diseño sencillo y funcional, la arquitectura, la literatura de Hans Christian Andersen, la producción audiovisual y el consumo en plataformas digitales. En <strong>Argentina</strong> observamos una producción cultural amplia y diversa —música, cine, teatro, literatura, artes visuales, televisión, radio y festivales— con fuerte presencia de las plataformas.
             </p>
           </div>
 
           <div class="space-y-3">
             <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">2. Sociedad de la información y medios</h3>
             <p>
-              Analizamos cómo las tecnologías digitales organizan la vida cotidiana. Según el <strong>Reuters Institute (2026)</strong>, Dinamarca registra un <strong>100%</strong> de penetración de Internet frente al <strong>90%</strong> en Argentina. Comparamos los medios públicos daneses (<strong>DR</strong> y <strong>TV 2</strong>) y los apoyos del Ministerio de Cultura con el sistema amplio y diverso de medios públicos, privados, regionales y digitales en Argentina, donde las redes y videos online ganan protagonismo.
+              También analizamos cómo las tecnologías digitales organizan la vida cotidiana. Según el <strong>Reuters Institute (2026)</strong>, Dinamarca registra un <strong>100%</strong> de penetración de Internet frente al <strong>90%</strong> en Argentina.
+            </p>
+            <p>
+              La <strong>sociedad de la información</strong> está relacionada con los diferentes medios de comunicación, ya que las tecnologías digitales permiten acceder, producir y compartir información de manera rápida. Entre estos medios se encuentran la televisión, la radio, los diarios, Internet, las redes sociales y las plataformas digitales. De esta manera, los medios tradicionales se combinan actualmente con los medios digitales, y las redes y los videos online tienen cada vez más protagonismo.
+            </p>
+            <p>
+              En <strong>Dinamarca</strong> se destacan los medios públicos daneses, como <strong>DR</strong> y <strong>TV 2</strong>, además de otros medios comerciales y digitales. En <strong>Argentina</strong> existe un sistema amplio y diverso de medios públicos, privados, regionales y digitales, donde las redes y los videos online también ganan protagonismo.
+            </p>
+            <p>
+              Por lo tanto, la sociedad de la información y los medios de comunicación están directamente relacionados: el desarrollo de Internet y de las tecnologías digitales cambió la manera en que las personas reciben, buscan y comparten información y contenidos culturales.
             </p>
           </div>
         </div>
@@ -520,8 +455,8 @@
               </tr>
               <tr>
                 <td class="p-3 font-semibold">Sistema de medios</td>
-                <td class="p-3">Medios públicos fuertes (DR y TV 2), medios comerciales y contenidos en danés.</td>
-                <td class="p-3">Sistema amplio: medios públicos, grandes privados, regionales y plataformas digitales.</td>
+                <td class="p-3">Medios públicos fuertes como DR y TV 2, además de medios comerciales y digitales.</td>
+                <td class="p-3">Sistema amplio que incluye medios públicos, privados, regionales y digitales.</td>
               </tr>
             </tbody>
           </table>
@@ -596,16 +531,7 @@
         <figure class="editorial-carousel" data-carousel-id="geografia">
           <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
             <span class="font-bold text-slateBlue">Carrusel · Geografía</span>
-            <div class="flex items-center gap-2">
-              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
-                Subir foto diapositiva
-                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'geografia')" />
-              </label>
-              <button type="button" onclick="clearCarouselSlideImage('geografia')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
-                Limpiar foto
-              </button>
-              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
-            </div>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
           </div>
 
           <div class="carousel-viewport">
@@ -620,7 +546,7 @@
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-inkMuted">
               <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span class="carousel-caption" contenteditable="false">Red de ciclovías y estaciones de movilidad urbana en el mapa analizado en clase.</span>
+              <span class="carousel-caption">Red de ciclovías y estaciones de movilidad urbana en el mapa analizado en clase.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
               <button type="button" onclick="stepCarousel('geografia', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
@@ -714,16 +640,7 @@
         <figure class="editorial-carousel" data-carousel-id="ingles">
           <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
             <span class="font-bold text-slateBlue">Carrusel · Inglés</span>
-            <div class="flex items-center gap-2">
-              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
-                Subir foto diapositiva
-                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'ingles')" />
-              </label>
-              <button type="button" onclick="clearCarouselSlideImage('ingles')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
-                Limpiar foto
-              </button>
-              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
-            </div>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
           </div>
 
           <div class="carousel-viewport">
@@ -738,7 +655,7 @@
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-inkMuted">
               <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span class="carousel-caption" contenteditable="false">Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.</span>
+              <span class="carousel-caption">Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
               <button type="button" onclick="stepCarousel('ingles', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
@@ -792,16 +709,7 @@
         <figure class="editorial-carousel" data-carousel-id="quimica">
           <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
             <span class="font-bold text-terracotta">Carrusel · Introducción a la Química</span>
-            <div class="flex items-center gap-2">
-              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
-                Subir foto diapositiva
-                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'quimica')" />
-              </label>
-              <button type="button" onclick="clearCarouselSlideImage('quimica')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
-                Limpiar foto
-              </button>
-              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
-            </div>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
           </div>
 
           <div class="carousel-viewport">
@@ -816,7 +724,7 @@
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-inkMuted">
               <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span class="carousel-caption" contenteditable="false">Hidrocarburos, extracción energética y cuencas productivas de petróleo y gas.</span>
+              <span class="carousel-caption">Hidrocarburos, extracción energética y cuencas productivas de petróleo y gas.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
               <button type="button" onclick="stepCarousel('quimica', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
@@ -854,21 +762,21 @@
           <div class="space-y-2.5">
             <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Realismo mágico y García Márquez</h3>
             <p>
-              Estudiamos el <strong>realismo mágico</strong> (mezcla de situaciones cotidianas con elementos fantásticos narrados con naturalidad) y a <strong>Gabriel García Márquez</strong> (nacido en 1927, autor de <em>Cien años de soledad</em>, Premio Nobel de Literatura en 1982), analizando su discurso <em>“La soledad de América Latina”</em> sobre la identidad, los problemas y la resistencia latinoamericana.
+              Estudiamos el <strong>realismo mágico</strong> y a <strong>Gabriel García Márquez</strong>, relacionando la literatura con la identidad y la cultura latinoamericana. Esto nos permite compararla con la literatura de otros países, como Dinamarca.
             </p>
           </div>
 
           <div class="space-y-2.5">
             <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">“Lecciones de piano”</h3>
             <p>
-              Leímos <em>“Lecciones de piano”</em> de la escritora argentina <strong>María Teresa Andruetto</strong>, donde los recuerdos de infancia en torno al piano y a lecturas como <em>“La vendedora de fósforos”</em> muestran cómo los libros y vivencias de la niñez permanecen en la memoria a lo largo de la vida.
+              También leímos <em>“Lecciones de piano”</em> de <strong>María Teresa Andruetto</strong>, donde aparecen los recuerdos de la infancia y cómo permanecen en la memoria. Esto se puede relacionar con la importancia de las experiencias y los recuerdos en la literatura danesa.
             </p>
           </div>
 
           <div class="space-y-2.5">
             <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Hans Christian Andersen</h3>
             <p>
-              Abordamos al escritor danés <strong>Hans Christian Andersen</strong> (Odense, 1805 – Copenhague, 1875) y cuentos como <em>El patito feo</em>, <em>La sirenita</em>, <em>El soldadito de plomo</em>, <em>La vendedora de fósforos</em> y <em>La reina de las nieves</em>, que tratan temas profundos como la pobreza, la soledad, el rechazo, los sueños y la esperanza.
+              Por último, conocimos a <strong>Hans Christian Andersen</strong>, escritor danés de cuentos como <em>El patito feo</em> y <em>La sirenita</em>. Sus obras forman parte de la cultura y la literatura de Dinamarca y son conocidas en todo el mundo.
             </p>
           </div>
         </div>
@@ -877,16 +785,7 @@
         <figure class="editorial-carousel" data-carousel-id="literatura">
           <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
             <span class="font-bold text-ochre">Carrusel · Literatura</span>
-            <div class="flex items-center gap-2">
-              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
-                Subir foto diapositiva
-                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'literatura')" />
-              </label>
-              <button type="button" onclick="clearCarouselSlideImage('literatura')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
-                Limpiar foto
-              </button>
-              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
-            </div>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
           </div>
 
           <div class="carousel-viewport">
@@ -901,7 +800,7 @@
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-inkMuted">
               <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span class="carousel-caption" contenteditable="false">Realismo mágico y obra de Gabriel García Márquez en el contexto latinoamericano.</span>
+              <span class="carousel-caption">Realismo mágico y obra de Gabriel García Márquez en el contexto latinoamericano.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
               <button type="button" onclick="stepCarousel('literatura', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
@@ -931,24 +830,48 @@
         <div>
           <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
-            Modelos de Estado, política monetaria, anomia y violencia e inseguridad
+            Modelos de Estado, educación, movimientos sociales y crisis de 2001
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-3">
-            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Estado Liberal, política monetaria y Bienestar</h3>
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Modelos de Estado y medidas económicas</h3>
             <p>
-              Estudiamos el <strong>Estado Liberal</strong> (siglos XVIII–XIX, vida, libertad, propiedad privada, <em>“laissez-faire”</em>, precios por oferta y demanda y riesgo empresario), la <strong>política monetaria</strong> del Banco Central (<strong>expansiva</strong> o <strong>restrictiva</strong>) y el <strong>Estado de Bienestar</strong> (siglo XX, garantía de educación, salud, seguridad social, jubilaciones y protección frente al desempleo financiadas principalmente con impuestos).
+              Una medida representativa del <strong>Estado Liberal</strong> en Argentina fueron las privatizaciones realizadas durante la década de 1990. A través de la <strong>Ley 23.696 de Reforma del Estado (1989)</strong>, se permitió que empresas y servicios públicos pasaran a manos privadas, reduciendo la participación directa del Estado en la economía. En cambio, <strong>Dinamarca</strong> representa un modelo de <strong>Estado de Bienestar</strong>, donde el Estado tiene una participación importante en la garantía de derechos como la educación, la salud y la seguridad social.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Anomia social y violencia e inseguridad</h3>
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Educación e inversión pública</h3>
             <p>
-              Analizamos la <strong>anomia social</strong> según <strong>Émile Durkheim</strong> (debilitamiento de las normas sociales) y <strong>Robert K. Merton</strong> (tensión entre metas y medios, con las adaptaciones de <strong>conformidad, innovación, ritualismo, retraimiento y rebelión</strong>), aplicando estos conceptos a la problemática de la <strong>violencia e inseguridad</strong>, sus causas sociales, el rol del Estado y la ciudadanía y medidas integrales de prevención.
+              La inversión en educación es una de las principales responsabilidades del Estado. Según datos de la <strong>OCDE</strong>, en 2023 Dinamarca destinó aproximadamente el <strong>4,9 %</strong> de su PBI a instituciones educativas, mientras que Argentina destinó alrededor del <strong>4,3 %</strong>. Esta comparación permite observar la importancia que tiene la inversión pública en el modelo de bienestar danés. La educación es considerada una herramienta fundamental para reducir las desigualdades y generar oportunidades.
             </p>
           </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Movimientos sociales</h3>
+            <p>
+              Los <strong>movimientos sociales</strong> son formas de organización colectiva mediante las cuales grupos de personas se unen para reclamar derechos, expresar necesidades o buscar cambios en la sociedad. En Argentina tuvieron una participación importante durante la crisis de 2001, cuando surgieron organizaciones de trabajadores desocupados, movimientos piqueteros, asambleas barriales y fábricas recuperadas. En Dinamarca también existen movimientos sociales, sindicatos y organizaciones ambientales que participan en reclamos y debates públicos.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Las medidas económicas de 2001 y sus consecuencias</h3>
+            <p>
+              La <strong>crisis de 2001</strong> fue consecuencia de problemas que se fueron acumulando durante la década de 1990, como el endeudamiento externo, el desempleo, las privatizaciones, la desindustrialización y el agotamiento del modelo de Convertibilidad. Durante 2001, el Gobierno de Fernando de la Rúa aplicó distintas medidas para intentar evitar el colapso económico, entre ellas el <strong>Blindaje financiero</strong>, el <strong>Megacanje</strong>, el <strong>Déficit Cero</strong> y el <strong>Corralito bancario</strong>. Sin embargo, estas medidas no lograron solucionar la crisis y aumentaron el malestar social. Entre sus consecuencias estuvieron el crecimiento de la pobreza, la pérdida de empleos y ahorros, las protestas populares y la renuncia del presidente el 20 de diciembre de 2001.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-paper border border-rule p-4 text-sm">
+          <h3 class="font-display font-bold text-base text-ink border-b border-rule pb-1 mb-2">Fuentes consultadas</h3>
+          <ul class="list-disc pl-5 space-y-1 text-inkMuted">
+            <li>Congreso de la Nación Argentina. Ley 23.696 de Reforma del Estado (1989).</li>
+            <li>OCDE. <em>Education at a Glance 2026</em>.</li>
+            <li>Gobierno de Dinamarca. Información oficial sobre el Estado de Bienestar.</li>
+            <li>Banco Central de la República Argentina. Decreto 1570/2001 y documentación sobre la crisis.</li>
+          </ul>
         </div>
       </div>
     </article>
@@ -957,31 +880,142 @@
     <article id="mat-07" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
       <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
         <span class="font-bold text-ochre">Sección VII · Economía Política</span>
-        <span class="text-inkMuted">Escasez, Bienes, Circuitos Económicos y Estado</span>
+        <span class="text-inkMuted">Mercado Laboral, Historia Económica y Reforma</span>
       </div>
 
       <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
         <div>
           <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
-            Conceptos económicos básicos, necesidades, bienes, mercado y rol del Estado
+            Mercado laboral, historia económica y reforma e integración en Argentina y Dinamarca
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="space-y-3">
-            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Escasez, ramas, necesidades y bienes</h3>
-            <p>
-              Aprendimos que la <strong>economía</strong> administra recursos limitados frente a necesidades ilimitadas (<strong>principio de escasez</strong> y <strong>costo de oportunidad</strong>). Distinguimos <strong>microeconomía</strong> y <strong>macroeconomía</strong>, clasificamos <strong>necesidades</strong> (primarias, secundarias, individuales, privadas y públicas) y estudiamos los <strong>bienes económicos</strong> (muebles, inmuebles, complementarios, sustitutivos, de consumo y de capital) y los <strong>servicios</strong>.
-            </p>
-          </div>
+        <div class="space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">1. Mercado laboral en Argentina y Dinamarca</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Argentina</h4>
+              <p>
+                El mercado laboral argentino está formado por las personas que trabajan o buscan trabajo. Entre las principales actividades se encuentran la agricultura, la industria, el comercio y los servicios. Una característica importante es la existencia de un nivel elevado de <strong>trabajo informal</strong>, es decir, empleos que no tienen todos los beneficios y protecciones de un trabajo registrado.
+              </p>
+              <p>
+                En Argentina también existe una diferencia entre los trabajadores de distintos sectores. Algunas personas tienen empleos registrados y cuentan con derechos laborales, mientras que otras trabajan de manera informal y tienen mayor inestabilidad.
+              </p>
+            </div>
 
-          <div class="space-y-3">
-            <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">Factores, circulación y variables macroeconómicas</h3>
-            <p>
-              Recorrimos los <strong>factores de producción</strong> (tierra, trabajo, capital y organización empresarial), el circuito <strong>Producción → Distribución → Consumo</strong>, el funcionamiento del <strong>mercado</strong> (oferta, demanda y precio), las funciones del <strong>dinero</strong>, el <strong>ahorro</strong> y la <strong>inversión</strong>, además de la <strong>inflación</strong>, el <strong>desempleo</strong>, el <strong>crecimiento económico</strong> y el cobro de <strong>impuestos</strong> por parte del Estado.
-            </p>
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Dinamarca</h4>
+              <p>
+                En Dinamarca, el mercado laboral se caracteriza por un alto nivel de empleo formal y por una importante protección de los trabajadores. Existe un sistema conocido como <strong>“flexiseguridad”</strong>, que combina cierta facilidad para contratar y finalizar relaciones laborales con una fuerte protección social y ayuda para las personas que quedan desempleadas.
+              </p>
+              <p>
+                Los principales sectores de empleo son los servicios, la industria, el comercio, la tecnología, el transporte y las actividades relacionadas con el sector público.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Comparación</h4>
+              <p>
+                Argentina y Dinamarca tienen una economía en la que los servicios ocupan un lugar importante. Sin embargo, existen diferencias. Dinamarca tiene un mercado laboral más estable y formalizado, con una fuerte protección social. Argentina, en cambio, presenta mayores niveles de informalidad y problemas relacionados con la estabilidad laboral.
+              </p>
+            </div>
           </div>
+        </div>
+
+        <div class="space-y-4 pt-2 border-t border-rule">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">2. Historia de la economía de Argentina y Dinamarca</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Argentina</h4>
+              <p>
+                La economía argentina fue cambiando a lo largo de su historia. Durante gran parte del siglo XIX y principios del XX, el país se destacó por la producción y exportación de materias primas y alimentos, especialmente carne y cereales. Este modelo estuvo muy relacionado con el comercio exterior.
+              </p>
+              <p>
+                A partir de la década de 1930, Argentina comenzó a desarrollar con mayor fuerza la industrialización por sustitución de importaciones, buscando producir dentro del país productos que antes se compraban en el exterior.
+              </p>
+              <p>
+                Durante las décadas siguientes hubo diferentes etapas de crecimiento, inflación y crisis económicas. En la década de 1990 se aplicaron políticas de apertura económica y privatizaciones. La crisis de 2001 produjo una fuerte caída de la actividad económica y tuvo importantes consecuencias sociales.
+              </p>
+              <p>
+                En las últimas décadas, Argentina continuó teniendo una economía basada en actividades agropecuarias, industriales, energéticas y de servicios, aunque también enfrentó problemas como inflación, endeudamiento y desigualdad.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Dinamarca</h4>
+              <p>
+                Dinamarca también tuvo una importante transformación económica. Durante el siglo XIX, su economía estaba muy relacionada con la agricultura. Con el paso del tiempo, el país desarrolló una agricultura más eficiente y orientada a la exportación.
+              </p>
+              <p>
+                Durante el siglo XX, Dinamarca fue desarrollando su industria y, especialmente, el sector de servicios. También se fortaleció el <strong>Estado de bienestar</strong>, que proporciona educación, salud y diferentes formas de protección social.
+              </p>
+              <p>
+                Actualmente, Dinamarca tiene una economía desarrollada y diversificada. Se destacan sectores como los servicios, la industria, la tecnología, la energía, el transporte y la producción de alimentos.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Comparación</h4>
+              <p>
+                Los dos países pasaron de tener economías con una fuerte importancia del sector agropecuario a desarrollar industrias y servicios. Sin embargo, Dinamarca logró mantener una mayor estabilidad económica y construir un fuerte Estado de bienestar, mientras que Argentina atravesó más períodos de crisis e inestabilidad.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-2 border-t border-rule">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">3. Reforma e integración del mercado laboral</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Argentina</h4>
+              <p>
+                En Argentina, las reformas del mercado laboral estuvieron relacionadas con los cambios económicos y políticos de las diferentes épocas. Se implementaron modificaciones destinadas a mejorar el empleo, reducir el desempleo, promover la contratación y adaptar las relaciones laborales a las nuevas condiciones económicas.
+              </p>
+              <p>
+                También se desarrollaron políticas para incorporar a trabajadores al mercado formal y mejorar sus derechos. Sin embargo, la informalidad laboral continúa siendo uno de los principales desafíos.
+              </p>
+              <p>
+                La integración del mercado laboral también está relacionada con la educación y la capacitación, ya que las nuevas tecnologías generan la necesidad de adquirir nuevos conocimientos y habilidades.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Dinamarca</h4>
+              <p>
+                Dinamarca desarrolló un sistema laboral basado en la cooperación entre trabajadores, empresas y Estado. Una de sus principales características es la <strong>flexiseguridad</strong>, que busca combinar flexibilidad para las empresas con seguridad para los trabajadores.
+              </p>
+              <p>
+                El Estado también brinda capacitación y ayuda para que las personas puedan encontrar nuevos empleos. Esto permite que los trabajadores se adapten a los cambios económicos y tecnológicos.
+              </p>
+              <p>
+                Además, existe una importante participación de sindicatos y organizaciones empresariales en la negociación de las condiciones laborales.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="font-display font-bold text-base text-ink">Comparación</h4>
+              <p>
+                En ambos países se busca adaptar el mercado laboral a los cambios económicos y tecnológicos. La diferencia principal es que Dinamarca cuenta con un sistema de integración laboral más consolidado, donde la capacitación, la protección social y la cooperación entre trabajadores, empresas y Estado tienen un papel muy importante.
+              </p>
+              <p>
+                En Argentina también existen políticas de capacitación, empleo y protección laboral, pero la informalidad y las dificultades económicas hacen que la integración del mercado laboral sea más complicada.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-paper border border-rule p-4 space-y-2">
+          <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">Conclusión general</h3>
+          <p>
+            Argentina y Dinamarca tienen historias económicas diferentes, aunque ambos países fueron transformando sus economías desde una fuerte importancia de la actividad agropecuaria hacia una mayor participación de la industria y los servicios.
+          </p>
+          <p>
+            En el mercado laboral, Dinamarca se destaca por la formalidad, la protección social y el sistema de flexiseguridad. Argentina, por su parte, posee una economía más inestable y enfrenta como uno de sus principales problemas la informalidad laboral.
+          </p>
+          <p>
+            Las reformas laborales y la integración del mercado de trabajo buscan en los dos países mejorar las oportunidades de empleo y adaptar a los trabajadores a los cambios económicos y tecnológicos.
+          </p>
         </div>
       </div>
     </article>
@@ -1078,16 +1112,7 @@
         <figure class="editorial-carousel" data-carousel-id="historia">
           <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
             <span class="font-bold text-terracotta">Carrusel · Historia</span>
-            <div class="flex items-center gap-2">
-              <label class="edit-only cursor-pointer px-2.5 py-1 bg-paper border border-rule text-ink hover:border-ink">
-                Subir foto diapositiva
-                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselSlideImage(event, 'historia')" />
-              </label>
-              <button type="button" onclick="clearCarouselSlideImage('historia')" class="edit-only px-2 py-1 border border-rule text-inkMuted hover:text-ink">
-                Limpiar foto
-              </button>
-              <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
-            </div>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
           </div>
 
           <div class="carousel-viewport">
@@ -1102,7 +1127,7 @@
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-inkMuted">
               <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
-              <span class="carousel-caption" contenteditable="false">Bipolaridad de la Guerra Fría, carrera espacial y tensión entre bloques.</span>
+              <span class="carousel-caption">Bipolaridad de la Guerra Fría, carrera espacial y tensión entre bloques.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
               <button type="button" onclick="stepCarousel('historia', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
@@ -1120,7 +1145,9 @@
         </figure>
       </div>
     </article>
-<article id="mat-10" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
+
+    <!-- MATERIA X: MATEMÁTICA -->
+    <article id="mat-10" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
       <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
         <span class="font-bold text-olive">Sección X · Matemática</span>
         <span class="text-inkMuted">Estadística y Representación de Datos</span>
@@ -1145,10 +1172,9 @@
               Son <strong>medidas de tendencia central</strong> que resumen un conjunto de datos:
             </p>
             <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>Media aritmética (promedio):</strong> suma de todos los valores dividida por la cantidad de datos (o $rac{\sum (	ext{valor} 	imes 	ext{frecuencia})}{	ext{frecuencia total}}$ en tablas de frecuencia). Ej.: en $10, 9, \dots, 0$, la suma es $55$ entre $11$ datos $
-ightarrow$ <strong>Media = 5</strong>.</li>
-              <li><strong>Mediana:</strong> valor central con los datos ordenados de menor a mayor. Si la cantidad es impar, es el centro exacto (en $13$ datos ordenados, posición $rac{13+1}{2} = 7$, valor <strong>750</strong>); si es par, se promedian los dos centrales (en $2, 4, 6, 8$: $rac{4+6}{2} = \mathbf{5}$).</li>
-              <li><strong>Moda:</strong> valor que más veces se repite. Puede haber una moda (en $2, 4, 7, 7, 5, 7, 3, 1$, la moda es <strong>7</strong>), dos o más modas, o ninguna.</li>
+              <li><strong>Media aritmética (promedio):</strong> suma de todos los valores dividida por la cantidad de datos (o <strong>&Sigma;(valor &times; frecuencia) / frecuencia total</strong> en tablas de frecuencia). Ej.: en 10, 9, &hellip;, 0, la suma es 55 entre 11 datos &rarr; <strong>Media = 5</strong>.</li>
+              <li><strong>Mediana:</strong> valor central con los datos ordenados de menor a mayor. Si la cantidad es impar, es el centro exacto (en 13 datos ordenados, posición (13 + 1) / 2 = 7, valor <strong>750</strong>); si es par, se promedian los dos centrales (en 2, 4, 6, 8: (4 + 6) / 2 = <strong>5</strong>).</li>
+              <li><strong>Moda:</strong> valor que más veces se repite. Puede haber una moda (en 2, 4, 7, 7, 5, 7, 3, 1, la moda es <strong>7</strong>), dos o más modas, o ninguna.</li>
             </ul>
           </div>
 
@@ -1158,12 +1184,12 @@ ightarrow$ <strong>Media = 5</strong>.</li>
               Las <strong>tablas de frecuencia</strong> ordenan datos y facilitan cálculos y gráficos. Distinguimos tres tipos de frecuencia:
             </p>
             <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>Frecuencia absoluta:</strong> cantidad de veces que aparece un valor (ej.: si $7$ alumnos sacaron $6$, su frecuencia absoluta es $7$).</li>
+              <li><strong>Frecuencia absoluta:</strong> cantidad de veces que aparece un valor (ej.: si 7 alumnos sacaron 6, su frecuencia absoluta es 7).</li>
               <li><strong>Frecuencia acumulada:</strong> suma progresiva de frecuencias hasta un valor dado.</li>
-              <li><strong>Frecuencia relativa:</strong> proporción respecto del total en fracción, decimal o porcentaje (ej.: $rac{7}{36}  pprox 0,194  pprox \mathbf{19,4\%}$).</li>
+              <li><strong>Frecuencia relativa:</strong> proporción respecto del total en fracción, decimal o porcentaje (ej.: 7 / 36 &approx; 0,194 &approx; <strong>19,4%</strong>).</li>
             </ul>
             <p class="text-sm">
-              Cuando hay muchos datos distintos, se agrupan en <strong>intervalos</strong> (como $0	ext{–}10$, $11	ext{–}20$, $\dots$, $81	ext{–}90$).
+              Cuando hay muchos datos distintos, se agrupan en <strong>intervalos</strong> (como 0–10, 11–20, &hellip;, 81–90).
             </p>
           </div>
 
@@ -1174,7 +1200,7 @@ ightarrow$ <strong>Media = 5</strong>.</li>
             </p>
             <ul class="list-disc pl-5 space-y-1.5 text-sm">
               <li><strong>Gráfico de barras:</strong> altura proporcional a la frecuencia (ej.: horas de estudio).</li>
-              <li><strong>Gráfico de líneas:</strong> puntos unidos por líneas para ver variaciones (ej.: precipitaciones mensuales, de $200$ en diciembre a $620$ en julio).</li>
+              <li><strong>Gráfico de líneas:</strong> puntos unidos por líneas para ver variaciones (ej.: precipitaciones mensuales, de 200 en diciembre a 620 en julio).</li>
               <li><strong>Gráfico circular:</strong> sectores proporcionales al porcentaje del total.</li>
             </ul>
           </div>
@@ -1187,7 +1213,7 @@ ightarrow$ <strong>Media = 5</strong>.</li>
                 <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
                   <th class="p-3">Horas de estudio</th>
                   <th class="p-3">Frecuencia</th>
-                  <th class="p-3">Horas × Frecuencia</th>
+                  <th class="p-3">Horas &times; Frecuencia</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-rule">
@@ -1224,7 +1250,7 @@ ightarrow$ <strong>Media = 5</strong>.</li>
                 <tr class="bg-paperAlt/60 font-semibold">
                   <td class="p-3">Total</td>
                   <td class="p-3">114 estudiantes</td>
-                  <td class="p-3">210 → Media ≈ 1,84 h/día</td>
+                  <td class="p-3">210 &rarr; Media &approx; 1,84 h/día</td>
                 </tr>
               </tbody>
             </table>
@@ -1242,57 +1268,80 @@ ightarrow$ <strong>Media = 5</strong>.</li>
             </ol>
           </div>
         </div>
+
+        <div class="pt-4 border-t border-rule space-y-5">
+          <div>
+            <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">Análisis Comparado (2014–2025)</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
+              Comparación entre Argentina y Dinamarca: presentación, interpretación y medidas
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 space-y-3">
+              <p>
+                Al observar el gráfico podemos comparar los datos de <strong>Argentina</strong> y <strong>Dinamarca</strong> durante los 12 años representados, desde <strong>2014 hasta 2025</strong> (Argentina representada con la línea rosa y Dinamarca con la línea celeste).
+              </p>
+              <p>
+                <strong>Argentina</strong> presenta valores más altos que Dinamarca en todos los años. En Argentina, el valor más alto se registra en <strong>2015 y 2025</strong>, con <strong>17</strong>, mientras que el valor más bajo aparece en <strong>2021</strong>, con <strong>10</strong>.
+              </p>
+              <p>
+                En <strong>Dinamarca</strong>, los valores son más bajos y se mantienen en un rango más reducido. El valor máximo es de <strong>10 en 2019 y 2023</strong> (con un pico registrado en el gráfico hasta <strong>11</strong>), mientras que el mínimo es de <strong>6 en 2016</strong>.
+              </p>
+              <p>
+                También se puede observar que los dos países presentan variaciones a lo largo de los años: algunos valores aumentan y otros disminuyen. Sin embargo, Argentina tiene cambios más marcados, mientras que Dinamarca presenta una variación más pequeña y estable. En conclusión, el gráfico muestra una diferencia clara entre ambos países: Argentina se mantiene por encima de Dinamarca durante todo el período analizado, con un promedio mayor (<strong>14,08</strong> frente a <strong>8,33</strong>).
+              </p>
+            </div>
+
+            <div class="lg:col-span-6">
+              <figure class="bg-[#EFE8D8] border border-rule">
+                <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex items-center justify-between font-sans text-[11px] uppercase tracking-[0.14em]">
+                  <span class="font-bold text-olive">Gráfico Estadístico · Argentina vs. Dinamarca</span>
+                  <span class="text-inkMuted text-[10px]">2014–2025</span>
+                </div>
+                <div class="p-3 bg-paperLight border-b border-rule flex items-center justify-center">
+                  <img src="Grafic.jpeg" alt="Gráfico comparativo Argentina vs Dinamarca (2014-2025)" class="max-h-[440px] w-auto object-contain" />
+                </div>
+                <figcaption class="p-3.5 text-xs text-inkMuted">
+                  <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+                  <span>Comparación anual (2014–2025) entre Argentina (línea rosa) y Dinamarca (línea celeste).</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-rule bg-paper">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                  <th class="p-3">Medida estadística (2014–2025)</th>
+                  <th class="p-3">Argentina</th>
+                  <th class="p-3">Dinamarca</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="p-3 font-semibold">Media</td>
+                  <td class="p-3">14,08</td>
+                  <td class="p-3">8,33</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Mediana</td>
+                  <td class="p-3">14,5</td>
+                  <td class="p-3">8</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Moda</td>
+                  <td class="p-3">13, 15, 16 y 17</td>
+                  <td class="p-3">7 y 8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </article>
   </main>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL DE CLAVE / PIN PARA MODO EDICIÓN                              -->
-  <!-- ===================================================================== -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[1px] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
-    <div class="bg-paperLight border-2 border-ink max-w-md w-full p-6 sm:p-7 shadow-xl">
-      <div class="border-b border-ink pb-3 mb-4 flex items-center justify-between">
-        <div>
-          <span class="font-sans text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Control de Edición del Grupo</span>
-          <h3 id="pinModalTitle" class="font-display font-bold text-2xl text-ink mt-0.5">Desbloquear edición</h3>
-        </div>
-        <button type="button" onclick="closePinModal()" class="font-sans text-xs uppercase tracking-wider text-inkMuted hover:text-ink">
-          Cerrar
-        </button>
-      </div>
-
-      <p id="pinModalDesc" class="text-sm text-inkMuted leading-relaxed mb-4">
-        Ingresá la clave o PIN del equipo para habilitar la edición de integrantes.
-      </p>
-
-      <form onsubmit="submitPinForm(event)" class="space-y-4">
-        <div>
-          <label for="pinInput" class="font-sans text-[11px] uppercase tracking-wider font-semibold text-ink block mb-1">
-            Clave o PIN del grupo
-          </label>
-          <input
-            id="pinInput"
-            type="password"
-            autocomplete="off"
-            required
-            placeholder="Ej. 2026"
-            class="w-full font-sans text-sm px-3 py-2 bg-paper border border-ink text-ink focus:outline-none focus:border-terracotta"
-          />
-        </div>
-
-        <p id="pinErrorMsg" class="hidden font-sans text-xs text-terracotta font-medium"></p>
-
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-rule">
-          <button type="button" onclick="closePinModal()" class="font-sans text-xs uppercase tracking-wider px-3.5 py-2 border border-rule text-inkMuted hover:border-ink hover:text-ink transition-colors">
-            Cancelar
-          </button>
-          <button type="submit" id="pinSubmitBtn" class="font-sans text-xs uppercase tracking-wider font-semibold px-4 py-2 bg-ink text-paper hover:bg-terracotta transition-colors">
-            Confirmar
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- ===================================================================== -->
   <!-- COLOFÓN Y PIE DE REVISTA                                              -->
@@ -1304,7 +1353,7 @@ ightarrow$ <strong>Media = 5</strong>.</li>
         <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold block">Colofón de la Edición</span>
         <h2 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">¿Qué aprendimos este año? — Revista Anual de Curso</h2>
         <p class="text-sm text-inkMuted mt-1">
-          Publicación elaborada por nuestro equipo estudiantil · Ciclo Lectivo 2026 · Diez materias integradas.
+          Publicación elaborada por Brenda Cartagena, Alma Pasquali, Aarón Martinez, Uriel Franco y Candela Ruiz · EES N° 5 · Ciclo Lectivo 2026 · Diez materias integradas.
         </p>
       </div>
       <div class="flex items-center gap-3 font-sans text-xs no-print">
@@ -1316,12 +1365,6 @@ ightarrow$ <strong>Media = 5</strong>.</li>
   </footer>
 
   <script>
-    const TEAM_STORAGE_KEY = 'revista_anual_integrantes_2026';
-    const PIN_STORAGE_KEY = 'revista_anual_pin_grupo_2026';
-    const CAROUSEL_STORAGE_KEY = 'revista_anual_carruseles_2026';
-    const EDITORIAL_YOUTUBE_KEY = 'revista_anual_editorial_youtube_2026';
-
-    let isEditUnlocked = false;
     const carouselState = {
       geografia: 0,
       ingles: 0,
@@ -1329,149 +1372,6 @@ ightarrow$ <strong>Media = 5</strong>.</li>
       literatura: 0,
       historia: 0
     };
-
-    const EDITABLE_IDS = [
-      'team-school',
-      'team-course',
-      'team-country',
-      'member-1-name',
-      'member-1-role',
-      'member-2-name',
-      'member-2-role',
-      'member-3-name',
-      'member-3-role',
-      'member-4-name',
-      'member-4-role',
-      'member-5-name',
-      'member-5-role',
-      'editorialYoutubeCaption'
-    ];
-
-    const DEFAULT_TEAM_VALUES = {};
-    EDITABLE_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) DEFAULT_TEAM_VALUES[id] = el.innerText;
-    });
-
-    /**
-     * Extrae un ID válido de video de YouTube de 11 caracteres desde una URL o ID directo.
-     */
-    function extractYoutubeId(input) {
-      if (!input) return '';
-      const trimmed = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-        return trimmed;
-      }
-      const patterns = [
-        /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
-        /[?&]v=([a-zA-Z0-9_-]{11})/
-      ];
-      for (const re of patterns) {
-        const match = trimmed.match(re);
-        if (match && match[1]) return match[1];
-      }
-      return '';
-    }
-
-    function renderEditorialYoutube(videoId) {
-      const iframe = document.getElementById('editorialYoutubeIframe');
-      const placeholder = document.getElementById('editorialYoutubePlaceholder');
-      const input = document.getElementById('youtubeUrlInput');
-
-      if (!iframe || !placeholder) return;
-
-      if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
-        iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
-        iframe.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-        if (input && !input.value.trim()) {
-          input.value = `https://www.youtube.com/watch?v=${videoId}`;
-        }
-      } else {
-        iframe.removeAttribute('src');
-        iframe.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-      }
-    }
-
-    function loadEditorialYoutube() {
-      const box = document.getElementById('editorialYoutubeBox');
-      const defaultAttr = box ? (box.dataset.defaultYoutube || '').trim() : '';
-      let savedId = '';
-
-      try {
-        savedId = localStorage.getItem(EDITORIAL_YOUTUBE_KEY) || '';
-      } catch (e) {}
-
-      const activeId = extractYoutubeId(savedId) || extractYoutubeId(defaultAttr);
-      renderEditorialYoutube(activeId);
-    }
-
-    function applyEditorialYoutubeFromInput() {
-      if (!isEditUnlocked) return;
-      const input = document.getElementById('youtubeUrlInput');
-      const errMsg = document.getElementById('youtubeStatusMsg');
-      if (!input) return;
-
-      const videoId = extractYoutubeId(input.value);
-      if (!videoId) {
-        if (errMsg) {
-          errMsg.textContent = 'Ingresá un enlace válido de YouTube o un ID de 11 caracteres.';
-          errMsg.classList.remove('hidden');
-        }
-        return;
-      }
-
-      if (errMsg) errMsg.classList.add('hidden');
-      try {
-        localStorage.setItem(EDITORIAL_YOUTUBE_KEY, videoId);
-      } catch (e) {}
-      renderEditorialYoutube(videoId);
-    }
-
-    function clearEditorialYoutube() {
-      if (!isEditUnlocked) return;
-      const input = document.getElementById('youtubeUrlInput');
-      const errMsg = document.getElementById('youtubeStatusMsg');
-      if (input) input.value = '';
-      if (errMsg) errMsg.classList.add('hidden');
-      try {
-        localStorage.removeItem(EDITORIAL_YOUTUBE_KEY);
-      } catch (e) {}
-      renderEditorialYoutube('');
-    }
-
-    function getSavedCarouselMap() {
-      try {
-        const raw = localStorage.getItem(CAROUSEL_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveCarouselMap(map) {
-      try {
-        localStorage.setItem(CAROUSEL_STORAGE_KEY, JSON.stringify(map));
-      } catch (e) {}
-    }
-
-    function applySavedCarouselImages() {
-      const savedMap = getSavedCarouselMap();
-      document.querySelectorAll('.editorial-carousel').forEach((carousel) => {
-        const id = carousel.dataset.carouselId;
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        slides.forEach((slide, idx) => {
-          const img = slide.querySelector('img');
-          if (!img) return;
-          const key = `${id}_${idx}`;
-          const customDataUrl = savedMap[key];
-          if (customDataUrl) {
-            img.src = customDataUrl;
-          }
-        });
-      });
-    }
 
     function renderCarousel(id) {
       const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
@@ -1511,207 +1411,6 @@ ightarrow$ <strong>Media = 5</strong>.</li>
       carouselState[id] = index;
       renderCarousel(id);
     }
-
-    function uploadCarouselSlideImage(event, id) {
-      if (!isEditUnlocked) return;
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
-        if (!carousel) return;
-        const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
-        const idx = carouselState[id] || 0;
-        const img = slides[idx] && slides[idx].querySelector('img');
-        if (!img) return;
-
-        img.src = reader.result;
-        const map = getSavedCarouselMap();
-        map[`${id}_${idx}`] = reader.result;
-        saveCarouselMap(map);
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function clearCarouselSlideImage(id) {
-      if (!isEditUnlocked) return;
-      const carousel = document.querySelector(`.editorial-carousel[data-carousel-id="${id}"]`);
-      if (!carousel) return;
-      const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
-      const idx = carouselState[id] || 0;
-      const img = slides[idx] && slides[idx].querySelector('img');
-      if (img) {
-        img.removeAttribute('src');
-      }
-      const map = getSavedCarouselMap();
-      delete map[`${id}_${idx}`];
-      saveCarouselMap(map);
-    }
-
-    function applyEditLockState(unlocked) {
-      isEditUnlocked = unlocked;
-      document.body.classList.toggle('is-editing-unlocked', unlocked);
-      EDITABLE_IDS.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.setAttribute('contenteditable', unlocked ? 'true' : 'false');
-      });
-      document.querySelectorAll('.carousel-caption').forEach((cap) => {
-        cap.setAttribute('contenteditable', unlocked ? 'true' : 'false');
-      });
-      const authBtn = document.getElementById('editAuthBtn');
-      if (authBtn) {
-        if (unlocked) {
-          authBtn.textContent = 'Bloquear edición';
-          authBtn.classList.remove('border-terracotta', 'text-terracotta');
-          authBtn.classList.add('bg-terracotta', 'border-terracotta', 'text-paper');
-        } else {
-          authBtn.textContent = 'Modo Edición';
-          authBtn.classList.remove('bg-terracotta', 'text-paper');
-          authBtn.classList.add('border-terracotta', 'text-terracotta');
-        }
-      }
-    }
-
-    function handleEditAuthClick() {
-      if (isEditUnlocked) {
-        saveTeamData();
-        applyEditLockState(false);
-        return;
-      }
-      openPinModal();
-    }
-
-    function openPinModal() {
-      const modal = document.getElementById('pinModal');
-      const title = document.getElementById('pinModalTitle');
-      const desc = document.getElementById('pinModalDesc');
-      const submitBtn = document.getElementById('pinSubmitBtn');
-      const input = document.getElementById('pinInput');
-      const err = document.getElementById('pinErrorMsg');
-
-      let storedPin = null;
-      try {
-        storedPin = localStorage.getItem(PIN_STORAGE_KEY);
-      } catch (e) {}
-
-      err.classList.add('hidden');
-      input.value = '';
-
-      if (!storedPin) {
-        title.textContent = 'Crear clave del grupo';
-        desc.textContent = 'Esta revista se abre bloqueada para visitantes. Definí una clave o PIN de equipo para habilitar la edición de integrantes y contenido en este navegador.';
-        submitBtn.textContent = 'Crear clave y editar';
-      } else {
-        title.textContent = 'Desbloquear edición';
-        desc.textContent = 'Ingresá la clave o PIN del grupo para habilitar los campos editables.';
-        submitBtn.textContent = 'Desbloquear';
-      }
-
-      modal.classList.remove('hidden');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closePinModal() {
-      document.getElementById('pinModal').classList.add('hidden');
-    }
-
-    function submitPinForm(event) {
-      event.preventDefault();
-      const input = document.getElementById('pinInput');
-      const err = document.getElementById('pinErrorMsg');
-      const entered = input.value.trim();
-      if (!entered) return;
-
-      let storedPin = null;
-      try {
-        storedPin = localStorage.getItem(PIN_STORAGE_KEY);
-      } catch (e) {}
-
-      if (!storedPin) {
-        if (entered.length < 4) {
-          err.textContent = 'Elegí una clave de al menos 4 caracteres.';
-          err.classList.remove('hidden');
-          return;
-        }
-        try {
-          localStorage.setItem(PIN_STORAGE_KEY, entered);
-        } catch (e) {}
-        closePinModal();
-        applyEditLockState(true);
-        return;
-      }
-
-      if (entered === storedPin) {
-        closePinModal();
-        applyEditLockState(true);
-      } else {
-        err.textContent = 'Clave incorrecta. La revista permanece en modo solo lectura.';
-        err.classList.remove('hidden');
-        input.select();
-      }
-    }
-
-    function loadTeamData() {
-      try {
-        const raw = localStorage.getItem(TEAM_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        EDITABLE_IDS.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el && parsed[id]) {
-            el.innerText = parsed[id];
-          }
-        });
-      } catch (e) {}
-    }
-
-    function saveTeamData() {
-      if (!isEditUnlocked) return;
-      try {
-        const payload = {};
-        EDITABLE_IDS.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) payload[id] = el.innerText.trim();
-        });
-        localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(payload));
-        const status = document.getElementById('saveStatus');
-        if (status) {
-          status.textContent = 'Datos guardados en este navegador';
-          setTimeout(() => {
-            status.textContent = 'Modo edición activo · Hacé clic para editar';
-          }, 2800);
-        }
-      } catch (e) {}
-    }
-
-    function resetTeamData() {
-      if (!isEditUnlocked) return;
-      try {
-        localStorage.removeItem(TEAM_STORAGE_KEY);
-      } catch (e) {}
-      EDITABLE_IDS.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && DEFAULT_TEAM_VALUES[id]) {
-          el.innerText = DEFAULT_TEAM_VALUES[id];
-        }
-      });
-      const status = document.getElementById('saveStatus');
-      if (status) {
-        status.textContent = 'Campos restablecidos';
-        setTimeout(() => {
-          status.textContent = 'Modo edición activo · Hacé clic para editar';
-        }, 2400);
-      }
-    }
-
-    EDITABLE_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('blur', saveTeamData);
-      }
-    });
 
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
@@ -1814,15 +1513,7 @@ ightarrow$ <strong>Media = 5</strong>.</li>
       renderActiveChapter();
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePinModal();
-    });
-
-    loadTeamData();
-    loadEditorialYoutube();
-    applySavedCarouselImages();
     Object.keys(carouselState).forEach((id) => renderCarousel(id));
-    applyEditLockState(false);
   </script>
 </body>
 </html>
