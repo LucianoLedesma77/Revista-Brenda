@@ -373,7 +373,9 @@
                 <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
                 <span>Registro audiovisual del recorrido anual y presentación de nuestra revista de curso.</span>
               </div>
-             
+              <p class="font-sans text-[11px] text-inkMuted/80">
+                Archivo vinculado: <code class="bg-paper px-1 py-0.5 border border-rule text-ink">video.mp4</code> (colocar el archivo de video con ese nombre en la misma carpeta que <code class="bg-paper px-1 py-0.5 border border-rule text-ink">index.html</code>).
+              </p>
             </figcaption>
           </figure>
         </div>
@@ -567,73 +569,379 @@
 
     <!-- MATERIA III: INGLÉS -->
     <article id="mat-03" class="subject-chapter editorial-reveal bg-paperLight border border-rule">
-      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.16em]">
-        <span class="font-bold text-slateBlue">Sección III · Inglés</span>
-        <span class="text-inkMuted">Two Cultures, Two Ways of Living: Denmark and Argentina</span>
+      <div class="border-b border-ink bg-paperAlt/70 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 font-sans text-[11px] uppercase tracking-[0.16em]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slateBlue">Sección III · Inglés</span>
+          <span class="text-rule">|</span>
+          <span class="text-inkMuted">Two Cultures, Two Ways of Living</span>
+        </div>
+
+        <!-- Botón de traducción Inglés / Español -->
+        <div class="flex items-center gap-2 no-print">
+          <span id="enLangStatus" class="text-[10px] font-semibold text-inkMuted">Idioma: Inglés</span>
+          <button
+            id="toggleEnglishLangBtn"
+            type="button"
+            onclick="toggleEnglishSectionLang()"
+            class="px-3 py-1 border border-ink bg-paperLight text-ink font-semibold hover:bg-ink hover:text-paper transition-colors"
+          >
+            Traducir a Español
+          </button>
+        </div>
       </div>
 
-      <div class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.75]">
-        <div>
-          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">¿Qué aprendimos en esta materia?</span>
+      <!-- VERSIÓN EN INGLÉS (ORIGINAL COMPLETA Y ESTRUCTURADA) -->
+      <div id="mat-03-en" class="p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.72]">
+        <div class="border-b border-rule pb-4">
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">Denmark and Argentina · Language, Music, Sports, Free Time and Gastronomy</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
-            Language, Music and Free Time in Denmark and Argentina
+            Two Cultures, Two Ways of Living
           </h2>
+          <p class="mt-2 text-inkMuted">
+            Denmark and Argentina are two countries with different languages, traditions and lifestyles. However, they also share many cultural interests. Through our English activities, we explored these differences and similarities, learning about both countries.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="space-y-2.5">
-            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">1. Idioma</h3>
-            <p>
-              Comparamos el <strong>español</strong> de Argentina (lengua romance, con voseo y lunfardo) con el <strong>danés</strong> (lengua germánica nórdica con tres letras especiales: <strong>Æ, Ø y Å</strong>), además del alto dominio del <strong>inglés</strong> en Dinamarca desde edades tempranas. Ambos usan el alfabeto latino y expresan identidad cultural.
-            </p>
+        <!-- 1. LANGUAGE -->
+        <section class="space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            1. Language and Its Differences Between Argentina and Denmark
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <p>
+                The main language in Argentina is <strong>Spanish</strong>, while the official language of Denmark is <strong>Danish</strong>. Spanish belongs to the Romance language family, while Danish belongs to the North Germanic language family.
+              </p>
+              <p>
+                Danish uses three special letters: <strong>Æ, Ø and Å</strong>, and its pronunciation can be difficult for Spanish speakers because it has sounds that do not exist in our language. In Argentina, especially in the Río de la Plata region, people use <strong>voseo</strong> (<em>"vos"</em> instead of <em>"tú"</em>) along with expressions linked to <strong>lunfardo</strong> and immigration. Also, many people in Denmark speak <strong>English</strong> very well from an early age.
+              </p>
+              <div class="bg-paper border border-rule p-3.5 text-sm">
+                <strong class="font-display text-base text-ink block mb-1">Similarities Between the Languages</strong>
+                <p>
+                  Although Spanish and Danish are quite different, both mainly use the <strong>Latin alphabet</strong>, have regional variations, and include loanwords from contact with other cultures. Language is an important part of each country's identity because people use it to share customs, stories and traditions.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 overflow-x-auto border border-rule bg-paper">
+              <div class="px-3 py-2 bg-paperAlt border-b border-ink font-sans text-xs uppercase tracking-wider font-bold text-slateBlue">
+                Some Words in Danish
+              </div>
+              <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-ink bg-paperAlt/60 font-sans text-xs uppercase tracking-wider">
+                    <th class="p-2.5">Spanish</th>
+                    <th class="p-2.5">Danish</th>
+                    <th class="p-2.5">Spanish</th>
+                    <th class="p-2.5">Danish</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-rule">
+                  <tr>
+                    <td class="p-2.5">Hola</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Hej</td>
+                    <td class="p-2.5">Familia</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Familie</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">Gracias</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Tak</td>
+                    <td class="p-2.5">Amigos</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Venner</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">Sí</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Ja</td>
+                    <td class="p-2.5">Música</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Musik</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">No</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Nej</td>
+                    <td class="p-2.5">Bicicleta</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Cykel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MUSIC -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            2. Music and Danish Artists
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Music in Denmark</h4>
+              <p>
+                Music is an important part of Danish culture across pop, rock, electronic and alternative styles. Internationally known artists and bands include <strong>Aqua, Lukas Graham, MØ, Volbeat, Michael Learns to Rock</strong> and <strong>D-A-D</strong>.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Aqua: A Famous Danish Pop Group</h4>
+              <p>
+                Formed in <strong>Copenhagen in 1989</strong> by <strong>Lene Nystrøm, René Dif, Søren Rasted</strong> and <strong>Claus Norreen</strong>, Aqua became famous worldwide for its catchy songs and videos, including <em>Barbie Girl, Doctor Jones, Turn Back Time</em> and <em>My Oh My</em>.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">What About Argentina?</h4>
+              <p>
+                Argentina features <strong>tango</strong> (known worldwide), traditional folk rhythms (<strong>zamba, chacarera, chamamé</strong>), <strong>Argentine rock</strong>, cumbia, pop and urban music. In both countries, music expresses cultural identity and traditions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SPORTS -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            3. Sports in Denmark and Argentina
+          </h3>
+          <p class="text-sm text-inkMuted">
+            In English class, we created a poster comparing sports in Denmark and Argentina using vocabulary in English, Spanish and Danish.
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 overflow-x-auto border border-rule bg-paper">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                    <th class="p-2">English</th>
+                    <th class="p-2">Spanish</th>
+                    <th class="p-2">Danish</th>
+                    <th class="p-2 border-l border-rule">English</th>
+                    <th class="p-2">Spanish</th>
+                    <th class="p-2">Danish</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-rule">
+                  <tr>
+                    <td class="p-2 font-medium">Football</td>
+                    <td class="p-2">Fútbol</td>
+                    <td class="p-2 text-slateBlue font-semibold">Fodbold</td>
+                    <td class="p-2 border-l border-rule font-medium">Running</td>
+                    <td class="p-2">Correr</td>
+                    <td class="p-2 text-slateBlue font-semibold">Løb</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Handball</td>
+                    <td class="p-2">Handball</td>
+                    <td class="p-2 text-slateBlue font-semibold">Håndbold</td>
+                    <td class="p-2 border-l border-rule font-medium">Tennis</td>
+                    <td class="p-2">Tenis</td>
+                    <td class="p-2 text-slateBlue font-semibold">Tennis</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Cycling</td>
+                    <td class="p-2">Ciclismo</td>
+                    <td class="p-2 text-slateBlue font-semibold">Cykling</td>
+                    <td class="p-2 border-l border-rule font-medium">Basketball</td>
+                    <td class="p-2">Básquet</td>
+                    <td class="p-2 text-slateBlue font-semibold">Basketball</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Badminton</td>
+                    <td class="p-2">Bádminton</td>
+                    <td class="p-2 text-slateBlue font-semibold">Badminton</td>
+                    <td class="p-2 border-l border-rule font-medium">Volleyball</td>
+                    <td class="p-2">Vóley</td>
+                    <td class="p-2 text-slateBlue font-semibold">Volleyball</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Swimming</td>
+                    <td class="p-2">Natación</td>
+                    <td class="p-2 text-slateBlue font-semibold">Svømning</td>
+                    <td class="p-2 border-l border-rule font-medium">Gymnastics</td>
+                    <td class="p-2">Gimnasia</td>
+                    <td class="p-2 text-slateBlue font-semibold">Gymnastik</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3 text-sm">
+              <div class="bg-paper border border-rule p-3.5">
+                <strong class="font-display text-base text-ink block mb-1">Sports in Denmark</strong>
+                <p>
+                  Football, handball, cycling, badminton and swimming are widely practiced. <strong>Cycling</strong> is especially characteristic: people use bicycles not only for exercise, but also to go to school, work and move around the city.
+                </p>
+              </div>
+              <div class="bg-paper border border-rule p-3.5">
+                <strong class="font-display text-base text-ink block mb-1">Sports in Argentina &amp; Comparison</strong>
+                <p>
+                  In Argentina, <strong>football</strong> is the most popular sport and part of national identity, alongside basketball, rugby, tennis, hockey and volleyball. Both countries love sports, with football leading in Argentina and cycling and handball standing out in Denmark.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 & 5. FREE TIME ACTIVITIES + DIFFERENCES & SIMILARITIES -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            4. Free Time Activities: Differences and Similarities
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+            <div class="bg-paper border border-rule p-4 space-y-2">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Denmark &amp; Hygge</h4>
+              <p>
+                Common free time activities include riding a bicycle, walking, visiting parks, enjoying nature and practicing sports. Another key cultural concept is <strong>hygge</strong>: enjoying peaceful, cozy and pleasant moments with family or friends—talking, eating or relaxing together.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Argentina &amp; Social Life</h4>
+              <p>
+                People enjoy gathering with family and friends, listening to music, watching movies or TV series, going for walks and participating in cultural events. <strong>Football</strong> plays a central role—playing, watching matches or supporting favorite teams together.
+              </p>
+            </div>
           </div>
 
-          <div class="space-y-2.5">
-            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">2. Música</h3>
-            <p>
-              En Dinamarca conocimos artistas y bandas como <strong>Aqua</strong>, <strong>Lukas Graham</strong>, <strong>MØ</strong>, <strong>Volbeat</strong>, <strong>Michael Learns to Rock</strong> y <strong>D-A-D</strong>, junto a sus festivales; en Argentina destacamos el <strong>tango</strong>, el <strong>folklore</strong> (zamba, chacarera, chamamé), el <strong>rock nacional</strong>, la cumbia y la música urbana.
-            </p>
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+            <div class="border border-rule bg-paperAlt/40 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-ink">Main Differences</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Bicycles:</strong> In Denmark, cycling is an everyday main means of transport; in Argentina, it is less common across cities.</li>
+                <li><strong>Sports focus:</strong> Football has a uniquely central role in Argentina, whereas cycling, handball and outdoor activities stand out in Denmark.</li>
+                <li><strong>Social customs:</strong> Denmark highlights <em>hygge</em>, while Argentina places special emphasis on large family gatherings and meeting friends.</li>
+              </ul>
+            </div>
 
-          <div class="space-y-2.5">
-            <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">3. Tiempo libre</h3>
-            <p>
-              En Dinamarca sobresalen el uso cotidiano de la <strong>bicicleta</strong>, las actividades al aire libre y el concepto de <strong>“hygge”</strong>; en Argentina tienen gran peso el <strong>fútbol</strong> y las reuniones familiares y con amigos, compartiendo el gusto por la música, el deporte y el encuentro social.
-            </p>
+            <div class="border border-rule bg-paperAlt/40 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-ink">Shared Similarities</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 list-disc pl-5">
+                <li>Spending time with family</li>
+                <li>Getting together with friends</li>
+                <li>Listening to music</li>
+                <li>Playing or watching sports</li>
+                <li>Enjoying outdoor activities</li>
+                <li>Watching movies &amp; TV series</li>
+                <li class="sm:col-span-2">Taking part in cultural activities and events</li>
+              </ul>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="overflow-x-auto border border-rule bg-paper">
-          <table class="w-full text-left text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
-                <th class="p-2.5">Español</th>
-                <th class="p-2.5">Danés</th>
-                <th class="p-2.5">Español</th>
-                <th class="p-2.5">Danés</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-rule">
-              <tr>
-                <td class="p-2.5">Hola</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Hej</td>
-                <td class="p-2.5">Familia</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Familie</td>
-              </tr>
-              <tr>
-                <td class="p-2.5">Gracias</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Tak</td>
-                <td class="p-2.5">Amigos</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Venner</td>
-              </tr>
-              <tr>
-                <td class="p-2.5">Sí / No</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Ja / Nej</td>
-                <td class="p-2.5">Música / Bicicleta</td>
-                <td class="p-2.5 font-semibold text-slateBlue">Musik / Cykel</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- 6. GASTRONOMY (CON IMAGEN FOOD CON EPÍGRAFE FUERA DEL CARRUSEL) -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            5. A Taste of Denmark: Traditional Danish Food
+          </h3>
+          <p class="text-sm">
+            We designed a menu inspired by traditional Danish gastronomy in Danish, English and Spanish, combining language learning with food and culture:
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="overflow-x-auto border border-rule bg-paper">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                      <th class="p-2.5">Danish</th>
+                      <th class="p-2.5">English</th>
+                      <th class="p-2.5">Spanish</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-rule">
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Forret</td>
+                      <td class="p-2">Starter</td>
+                      <td class="p-2">Entrada</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Smørrebrød</td>
+                      <td class="p-2">Danish open-faced sandwich</td>
+                      <td class="p-2">Sándwich abierto danés</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Hovedret</td>
+                      <td class="p-2">Main course</td>
+                      <td class="p-2">Plato principal</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Flæskesteg med hvide kartofler</td>
+                      <td class="p-2">Roast pork with potatoes</td>
+                      <td class="p-2">Cerdo asado con papas</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Dessert</td>
+                      <td class="p-2">Dessert</td>
+                      <td class="p-2">Postre</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Chokoladekage</td>
+                      <td class="p-2">Chocolate cake</td>
+                      <td class="p-2">Torta de chocolate</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Drikkevarer</td>
+                      <td class="p-2">Drinks</td>
+                      <td class="p-2">Bebidas</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Lemonade</td>
+                      <td class="p-2">Lemonade</td>
+                      <td class="p-2">Limonada</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Starter: Smørrebrød</strong>
+                  <span>A traditional Danish open-faced sandwich made with a slice of bread, cheese and pork cold cuts.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Main Course: Flæskesteg med hvide kartofler</strong>
+                  <span>Roast pork with its characteristic crispy skin, served with potatoes.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Dessert: Chokoladekage</strong>
+                  <span>A moist chocolate cake with chocolate icing.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Drink: Lemonade</strong>
+                  <span>A refreshing drink made with lemon.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Imagen  independiente con epígrafe (fuera del carrusel) -->
+            <div class="lg:col-span-5">
+              <figure class="bg-[#EFE8D8] border border-rule">
+                <div class="px-4 py-2 bg-paperAlt/80 border-b border-rule flex items-center justify-between font-sans text-[11px] uppercase tracking-[0.14em]">
+                  <span class="font-bold text-slateBlue">Menú Trilingüe · Gastronomía</span>
+                  <span class="text-inkMuted text-[10px]">Smag på Danmark</span>
+                </div>
+                <div class="p-3 bg-paperLight border-b border-rule flex items-center justify-center">
+                  <img src="food.jpeg" alt="Smag på Danmark - A Taste of Denmark - Un Sabor de Dinamarca" class="max-h-[450px] w-auto object-contain" />
+                </div>
+                <figcaption class="p-3.5 text-xs text-inkMuted">
+                  <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+                  <span>Menú trilingüe (danés, inglés y español) elaborado en clase: Smørrebrød, Flæskesteg med hvide kartofler, Chokoladekage y Limonade.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FINAL REFLECTION -->
+        <div class="bg-paper border border-rule p-4 space-y-1.5 text-sm">
+          <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">6. Final Reflection</h3>
+          <p>
+            Through these activities, we learned more about Denmark and its culture while comparing it with Argentina—discovering new words, musical artists, sports, free time activities and traditional dishes, and practicing English by researching, making comparisons, creating a poster and designing a menu.
+          </p>
+          <p>
+            Although Denmark and Argentina have different languages and customs, both countries show how important culture, music, sports, food, family and friends are in people's lives, helping us understand that we share many interests and experiences.
+          </p>
         </div>
 
         <!-- CARRUSEL DE INGLÉS -->
@@ -644,11 +952,402 @@
           </div>
 
           <div class="carousel-viewport">
-            <div class="carousel-slide is-active" data-caption="Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.">
+            <div class="carousel-slide is-active" data-caption="Language, expressions and musical artists in Denmark and Argentina.">
               <img src="musica.jpg" alt="Language and music in Denmark and Argentina" />
             </div>
-            <div class="carousel-slide" data-caption="Tiempo libre, vida al aire libre, bicicleta, fútbol y encuentros sociales.">
-              <img src="free.jpg" alt="Free time and daily routines in Denmark and Argentina" />
+            <div class="carousel-slide" data-caption="Sports, cycling, free time and daily life in Denmark and Argentina.">
+              <img src="free.jpg" alt="Sports and free time in Denmark and Argentina" />
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <figcaption class="text-xs text-inkMuted">
+              <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Caption:</strong>
+              <span class="carousel-caption">Language, expressions and musical artists in Denmark and Argentina.</span>
+            </figcaption>
+            <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
+              <button type="button" onclick="stepCarousel('ingles', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Prev
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5 px-1">
+                <button type="button" onclick="goToCarouselSlide('ingles', 0)" aria-label="Slide 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('ingles', 1)" aria-label="Slide 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+              </div>
+              <button type="button" onclick="stepCarousel('ingles', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+                Next
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- VERSIÓN EN ESPAÑOL (TRADUCCIÓN COMPLETA Y ESTRUCTURADA) -->
+      <div id="mat-03-es" class="hidden p-6 sm:p-8 space-y-6 text-[15.5px] leading-[1.72]">
+        <div class="border-b border-rule pb-4">
+          <span class="font-sans text-xs uppercase tracking-[0.18em] text-inkMuted">Dinamarca y Argentina · Idioma, Música, Deportes, Tiempo Libre y Gastronomía</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+            Dos Culturas, Dos Formas de Vivir
+          </h2>
+          <p class="mt-2 text-inkMuted">
+            Dinamarca y Argentina son dos países con idiomas, tradiciones y estilos de vida diferentes. Sin embargo, también comparten muchos intereses culturales. A través de nuestras actividades de Inglés, exploramos estas diferencias y similitudes aprendiendo sobre ambos países.
+          </p>
+        </div>
+
+        <!-- 1. IDIOMA -->
+        <section class="space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            1. El idioma y sus diferencias entre Argentina y Dinamarca
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <p>
+                El idioma principal en Argentina es el <strong>español</strong>, mientras que el idioma oficial de Dinamarca es el <strong>danés</strong>. El español pertenece a la familia de las lenguas romances, mientras que el danés pertenece a las lenguas germánicas nórdicas.
+              </p>
+              <p>
+                El danés utiliza tres letras especiales: <strong>Æ, Ø y Å</strong>, y su pronunciación resulta difícil para los hispanohablantes porque posee sonidos inexistentes en nuestro idioma. En Argentina, especialmente en la región del Río de la Plata, se utiliza el <strong>voseo</strong> (<em>"vos"</em> en lugar de <em>"tú"</em>) junto con expresiones vinculadas al <strong>lunfardo</strong> y la inmigración. Además, en Dinamarca gran parte de la población habla muy bien <strong>inglés</strong> desde edad temprana.
+              </p>
+              <div class="bg-paper border border-rule p-3.5 text-sm">
+                <strong class="font-display text-base text-ink block mb-1">Similitudes entre los idiomas</strong>
+                <p>
+                  Aunque el español y el danés son muy distintos, ambos utilizan principalmente el <strong>alfabeto latino</strong>, tienen variantes regionales e incorporan palabras de otras lenguas por el contacto con diversas culturas. El idioma es parte esencial de la identidad de cada país para compartir costumbres, historias y tradiciones.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 overflow-x-auto border border-rule bg-paper">
+              <div class="px-3 py-2 bg-paperAlt border-b border-ink font-sans text-xs uppercase tracking-wider font-bold text-slateBlue">
+                Algunas palabras en danés
+              </div>
+              <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-ink bg-paperAlt/60 font-sans text-xs uppercase tracking-wider">
+                    <th class="p-2.5">Español</th>
+                    <th class="p-2.5">Danés</th>
+                    <th class="p-2.5">Español</th>
+                    <th class="p-2.5">Danés</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-rule">
+                  <tr>
+                    <td class="p-2.5">Hola</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Hej</td>
+                    <td class="p-2.5">Familia</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Familie</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">Gracias</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Tak</td>
+                    <td class="p-2.5">Amigos</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Venner</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">Sí</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Ja</td>
+                    <td class="p-2.5">Música</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Musik</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">No</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Nej</td>
+                    <td class="p-2.5">Bicicleta</td>
+                    <td class="p-2.5 font-semibold text-slateBlue">Cykel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MÚSICA -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            2. Música y artistas daneses
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Música en Dinamarca</h4>
+              <p>
+                La música es una parte importante de la cultura danesa en estilos como pop, rock, electrónica y música alternativa. Entre sus artistas y bandas reconocidos internacionalmente destacan <strong>Aqua, Lukas Graham, MØ, Volbeat, Michael Learns to Rock</strong> y <strong>D-A-D</strong>.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Aqua: un famoso grupo pop danés</h4>
+              <p>
+                Formado en <strong>Copenhague en 1989</strong> por <strong>Lene Nystrøm, René Dif, Søren Rasted</strong> y <strong>Claus Norreen</strong>, Aqua alcanzó fama mundial por sus canciones y videoclips pegadizos, entre ellos <em>Barbie Girl, Doctor Jones, Turn Back Time</em> y <em>My Oh My</em>.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2 text-sm">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">¿Y en Argentina?</h4>
+              <p>
+                Argentina cuenta con el <strong>tango</strong> (reconocido mundialmente), ritmos folklóricos tradicionales (<strong>zamba, chacarera, chamamé</strong>), <strong>rock nacional</strong>, cumbia, pop y música urbana. En ambos países, la música expresa identidad y tradiciones.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DEPORTES -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            3. Deportes en Dinamarca y Argentina
+          </h3>
+          <p class="text-sm text-inkMuted">
+            En clase de Inglés elaboramos un afiche comparando los deportes en Dinamarca y Argentina mediante vocabulario en inglés, español y danés.
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 overflow-x-auto border border-rule bg-paper">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                    <th class="p-2">Inglés</th>
+                    <th class="p-2">Español</th>
+                    <th class="p-2">Danés</th>
+                    <th class="p-2 border-l border-rule">Inglés</th>
+                    <th class="p-2">Español</th>
+                    <th class="p-2">Danés</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-rule">
+                  <tr>
+                    <td class="p-2 font-medium">Football</td>
+                    <td class="p-2">Fútbol</td>
+                    <td class="p-2 text-slateBlue font-semibold">Fodbold</td>
+                    <td class="p-2 border-l border-rule font-medium">Running</td>
+                    <td class="p-2">Correr</td>
+                    <td class="p-2 text-slateBlue font-semibold">Løb</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Handball</td>
+                    <td class="p-2">Handball</td>
+                    <td class="p-2 text-slateBlue font-semibold">Håndbold</td>
+                    <td class="p-2 border-l border-rule font-medium">Tennis</td>
+                    <td class="p-2">Tenis</td>
+                    <td class="p-2 text-slateBlue font-semibold">Tennis</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Cycling</td>
+                    <td class="p-2">Ciclismo</td>
+                    <td class="p-2 text-slateBlue font-semibold">Cykling</td>
+                    <td class="p-2 border-l border-rule font-medium">Basketball</td>
+                    <td class="p-2">Básquet</td>
+                    <td class="p-2 text-slateBlue font-semibold">Basketball</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Badminton</td>
+                    <td class="p-2">Bádminton</td>
+                    <td class="p-2 text-slateBlue font-semibold">Badminton</td>
+                    <td class="p-2 border-l border-rule font-medium">Volleyball</td>
+                    <td class="p-2">Vóley</td>
+                    <td class="p-2 text-slateBlue font-semibold">Volleyball</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">Swimming</td>
+                    <td class="p-2">Natación</td>
+                    <td class="p-2 text-slateBlue font-semibold">Svømning</td>
+                    <td class="p-2 border-l border-rule font-medium">Gymnastics</td>
+                    <td class="p-2">Gimnasia</td>
+                    <td class="p-2 text-slateBlue font-semibold">Gymnastik</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3 text-sm">
+              <div class="bg-paper border border-rule p-3.5">
+                <strong class="font-display text-base text-ink block mb-1">Deportes en Dinamarca</strong>
+                <p>
+                  Se practican ampliamente el fútbol, el handball, el ciclismo, el bádminton y la natación. El <strong>ciclismo</strong> es especialmente característico: muchas personas usan la bicicleta no solo para hacer ejercicio, sino también para ir a la escuela, al trabajo y moverse por la ciudad.
+                </p>
+              </div>
+              <div class="bg-paper border border-rule p-3.5">
+                <strong class="font-display text-base text-ink block mb-1">Deportes en Argentina y comparación</strong>
+                <p>
+                  En Argentina, el <strong>fútbol</strong> es el deporte más popular y parte de la identidad nacional, junto con el básquet, el rugby, el tenis, el hockey y el vóley. Ambos países tienen gran interés por el deporte, destacándose el fútbol en Argentina y el ciclismo y el handball en Dinamarca.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 y 5. ACTIVIDADES DE TIEMPO LIBRE -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            4. Actividades de tiempo libre: diferencias y similitudes
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+            <div class="bg-paper border border-rule p-4 space-y-2">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Dinamarca y el concepto de Hygge</h4>
+              <p>
+                Entre las actividades más habituales se encuentran andar en bicicleta, caminar, ir a parques, disfrutar de la naturaleza y practicar deportes. Otro concepto central es <strong>hygge</strong>: disfrutar de momentos tranquilos y acogedores con familia o amigos, conversando, comiendo o descansando juntos.
+              </p>
+            </div>
+
+            <div class="bg-paper border border-rule p-4 space-y-2">
+              <h4 class="font-display font-bold text-base text-ink border-b border-rule pb-1">Argentina y la vida social</h4>
+              <p>
+                En Argentina se disfruta reunirse con familia y amigos, escuchar música, ver películas o series, salir a caminar y participar en eventos culturales. El <strong>fútbol</strong> ocupa un lugar fundamental: jugarlo, mirar partidos o reunirse a alentar al equipo favorito.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+            <div class="border border-rule bg-paperAlt/40 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-ink">Principales diferencias</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Uso de bicicletas:</strong> En Dinamarca es el medio de transporte cotidiano principal; en Argentina es menos habitual en todas las ciudades.</li>
+                <li><strong>Protagonismo deportivo:</strong> El fútbol tiene un peso central en Argentina, mientras que en Dinamarca sobresalen el ciclismo, el handball y las actividades al aire libre.</li>
+                <li><strong>Costumbres sociales:</strong> En Dinamarca se destaca el <em>hygge</em>, mientras que en Argentina tienen un lugar especial las reuniones familiares y salidas con amigos.</li>
+              </ul>
+            </div>
+
+            <div class="border border-rule bg-paperAlt/40 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-ink">Similitudes compartidas</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 list-disc pl-5">
+                <li>Pasar tiempo en familia</li>
+                <li>Reunirse con amigos</li>
+                <li>Escuchar música</li>
+                <li>Jugar o mirar deportes</li>
+                <li>Disfrutar actividades al aire libre</li>
+                <li>Ver películas y series</li>
+                <li class="sm:col-span-2">Participar en actividades y eventos culturales</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. GASTRONOMÍA -->
+        <section class="pt-4 border-t border-rule space-y-4">
+          <h3 class="font-display font-bold text-xl text-ink border-b border-rule pb-1.5">
+            5. Un sabor de Dinamarca: gastronomía tradicional danesa
+          </h3>
+          <p class="text-sm">
+            Creamos un menú inspirado en la gastronomía tradicional danesa presentado en danés, inglés y español, combinando el aprendizaje del idioma con la comida y la cultura:
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="overflow-x-auto border border-rule bg-paper">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr class="border-b border-ink bg-paperAlt font-sans text-xs uppercase tracking-wider">
+                      <th class="p-2.5">Danés</th>
+                      <th class="p-2.5">Inglés</th>
+                      <th class="p-2.5">Español</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-rule">
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Forret</td>
+                      <td class="p-2">Starter</td>
+                      <td class="p-2">Entrada</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Smørrebrød</td>
+                      <td class="p-2">Danish open-faced sandwich</td>
+                      <td class="p-2">Sándwich abierto danés</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Hovedret</td>
+                      <td class="p-2">Main course</td>
+                      <td class="p-2">Plato principal</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Flæskesteg med hvide kartofler</td>
+                      <td class="p-2">Roast pork with potatoes</td>
+                      <td class="p-2">Cerdo asado con papas</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Dessert</td>
+                      <td class="p-2">Dessert</td>
+                      <td class="p-2">Postre</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Chokoladekage</td>
+                      <td class="p-2">Chocolate cake</td>
+                      <td class="p-2">Torta de chocolate</td>
+                    </tr>
+                    <tr class="bg-paperAlt/40 font-semibold">
+                      <td class="p-2">Drikkevarer</td>
+                      <td class="p-2">Drinks</td>
+                      <td class="p-2">Bebidas</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold text-slateBlue">Lemonade</td>
+                      <td class="p-2">Lemonade</td>
+                      <td class="p-2">Limonada</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Entrada: Smørrebrød</strong>
+                  <span>Sándwich abierto tradicional danés preparado con una rebanada de pan, queso y fiambre de cerdo.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Plato principal: Flæskesteg med hvide kartofler</strong>
+                  <span>Cerdo asado con su característica piel crocante, acompañado de papas.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Postre: Chokoladekage</strong>
+                  <span>Bizcochuelo húmedo de chocolate con glaseado de chocolate.</span>
+                </div>
+                <div class="bg-paper border border-rule p-3">
+                  <strong class="text-ink block">Bebida: Limonade</strong>
+                  <span>Bebida refrescante preparada a base de limón.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Imagen food independiente con epígrafe -->
+            <div class="lg:col-span-5">
+              <figure class="bg-[#EFE8D8] border border-rule">
+                <div class="px-4 py-2 bg-paperAlt/80 border-b border-rule flex items-center justify-between font-sans text-[11px] uppercase tracking-[0.14em]">
+                  <span class="font-bold text-slateBlue">Menú Trilingüe · Gastronomía</span>
+                  <span class="text-inkMuted text-[10px]">Smag på Danmark</span>
+                </div>
+                <div class="p-3 bg-paperLight border-b border-rule flex items-center justify-center">
+                  <img src="food.jpg" alt="Smag på Danmark - A Taste of Denmark - Un Sabor de Dinamarca" class="max-h-[450px] w-auto object-contain" />
+                </div>
+                <figcaption class="p-3.5 text-xs text-inkMuted">
+                  <strong class="font-sans uppercase tracking-wider text-ink mr-1.5">Epígrafe:</strong>
+                  <span>Menú trilingüe (danés, inglés y español) elaborado en clase: Smørrebrød, Flæskesteg med hvide kartofler, Chokoladekage y Limonade.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REFLEXIÓN FINAL -->
+        <div class="bg-paper border border-rule p-4 space-y-1.5 text-sm">
+          <h3 class="font-display font-bold text-lg text-ink border-b border-rule pb-1">6. Reflexión final</h3>
+          <p>
+            A través de estas actividades conocimos más sobre Dinamarca y su cultura comparándola con Argentina: descubrimos nuevas palabras, artistas musicales, deportes, actividades de tiempo libre y platos típicos, practicando inglés al investigar, comparar, crear un afiche y diseñar un menú.
+          </p>
+          <p>
+            Aunque Dinamarca y Argentina tienen idiomas y costumbres distintos, ambos países muestran la importancia de la cultura, la música, el deporte, la comida, la familia y los amigos en la vida cotidiana, ayudándonos a comprender que compartimos muchos intereses y experiencias.
+          </p>
+        </div>
+
+        <!-- CARRUSEL DE INGLÉS -->
+        <figure class="editorial-carousel" data-carousel-id="ingles-es">
+          <div class="px-4 py-2.5 bg-paperAlt/80 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.14em]">
+            <span class="font-bold text-slateBlue">Carrusel · Inglés</span>
+            <span class="carousel-counter text-inkMuted font-semibold">1 / 2</span>
+          </div>
+
+          <div class="carousel-viewport">
+            <div class="carousel-slide is-active" data-caption="Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.">
+              <img src="musica.jpg" alt="Idioma y música en Dinamarca y Argentina" />
+            </div>
+            <div class="carousel-slide" data-caption="Deportes, ciclismo, tiempo libre y vida cotidiana en Dinamarca y Argentina.">
+              <img src="free.jpg" alt="Deportes y tiempo libre en Dinamarca y Argentina" />
             </div>
           </div>
 
@@ -658,14 +1357,14 @@
               <span class="carousel-caption">Idiomas, expresiones y prácticas musicales de Dinamarca y Argentina.</span>
             </figcaption>
             <div class="flex items-center gap-2 shrink-0 font-sans text-[11px] uppercase tracking-wider">
-              <button type="button" onclick="stepCarousel('ingles', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+              <button type="button" onclick="stepCarousel('ingles-es', -1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
                 Anterior
               </button>
               <div class="carousel-dots flex items-center gap-1.5 px-1">
-                <button type="button" onclick="goToCarouselSlide('ingles', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
-                <button type="button" onclick="goToCarouselSlide('ingles', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
+                <button type="button" onclick="goToCarouselSlide('ingles-es', 0)" aria-label="Diapositiva 1" class="carousel-dot is-active w-2.5 h-2.5 rounded-full border border-ink bg-ink"></button>
+                <button type="button" onclick="goToCarouselSlide('ingles-es', 1)" aria-label="Diapositiva 2" class="carousel-dot w-2.5 h-2.5 rounded-full border border-ink bg-transparent"></button>
               </div>
-              <button type="button" onclick="stepCarousel('ingles', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
+              <button type="button" onclick="stepCarousel('ingles-es', 1)" class="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors">
                 Siguiente
               </button>
             </div>
@@ -1368,6 +2067,7 @@
     const carouselState = {
       geografia: 0,
       ingles: 0,
+      'ingles-es': 0,
       quimica: 0,
       literatura: 0,
       historia: 0
@@ -1511,6 +2211,26 @@
     function navigateChapter(delta) {
       activeChapterIndex = (activeChapterIndex + delta + chapters.length) % chapters.length;
       renderActiveChapter();
+    }
+
+    
+    let englishSectionIsSpanish = false;
+    function toggleEnglishSectionLang() {
+      englishSectionIsSpanish = !englishSectionIsSpanish;
+      const enBlock = document.getElementById('mat-03-en');
+      const esBlock = document.getElementById('mat-03-es');
+      const btn = document.getElementById('toggleEnglishLangBtn');
+      const status = document.getElementById('enLangStatus');
+      if (enBlock && esBlock) {
+        enBlock.classList.toggle('hidden', englishSectionIsSpanish);
+        esBlock.classList.toggle('hidden', !englishSectionIsSpanish);
+      }
+      if (btn) {
+        btn.textContent = englishSectionIsSpanish ? 'Ver en Inglés' : 'Traducir a Español';
+      }
+      if (status) {
+        status.textContent = englishSectionIsSpanish ? 'Idioma: Español' : 'Idioma: Inglés';
+      }
     }
 
     Object.keys(carouselState).forEach((id) => renderCarousel(id));
